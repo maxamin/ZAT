@@ -1,0 +1,592 @@
+{
+ "https://github.com/0xPolygon/polygon-cli": {
+  "latest_tag": "v0.1.124",
+  "tag_count": 133
+ },
+ "https://github.com/0xacb/recollapse": {
+  "latest_tag": "v1.0",
+  "tag_count": 5
+ },
+ "https://github.com/Ackee-Blockchain/trident": {
+  "latest_tag": "0.12.0",
+  "tag_count": 18
+ },
+ "https://github.com/Anchor-Protocol/anchorcli": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/Azure/azure-cli": {
+  "latest_tag": "azure-cli-batch-3.1.5",
+  "tag_count": 751
+ },
+ "https://github.com/Certora/CertoraProver": {
+  "latest_tag": "8.20.3",
+  "tag_count": 59
+ },
+ "https://github.com/ChainSafe/ChainBridge": {
+  "latest_tag": "v1.1.5",
+  "tag_count": 13
+ },
+ "https://github.com/ConsenSys/vscode-ethover": {
+  "latest_tag": "v0.0.8",
+  "tag_count": 7
+ },
+ "https://github.com/Consensys/mythril": {
+  "latest_tag": "v0.24.8",
+  "tag_count": 171
+ },
+ "https://github.com/Consensys/scribble": {
+  "latest_tag": "v0.7.10",
+  "tag_count": 57
+ },
+ "https://github.com/Consensys/surya": {
+  "latest_tag": "v0.4.13",
+  "tag_count": 25
+ },
+ "https://github.com/Consensys/vscode-solidity-auditor": {
+  "latest_tag": "v0.2.0",
+  "tag_count": 38
+ },
+ "https://github.com/Cyfrin/aderyn": {
+  "latest_tag": "aderyn-v0.6.8",
+  "tag_count": 131
+ },
+ "https://github.com/EmbarkStudios/cargo-deny": {
+  "latest_tag": "0.20.2",
+  "tag_count": 119
+ },
+ "https://github.com/Findomain/Findomain": {
+  "latest_tag": "11.0.0",
+  "tag_count": 103
+ },
+ "https://github.com/Jon-Becker/heimdall-rs": {
+  "latest_tag": "0.9.3",
+  "tag_count": 56
+ },
+ "https://github.com/MobSF/Mobile-Security-Framework-MobSF": {
+  "latest_tag": "v4.6.4",
+  "tag_count": 60
+ },
+ "https://github.com/MobSF/mobsfscan": {
+  "latest_tag": "1.1.0",
+  "tag_count": 33
+ },
+ "https://github.com/NationalSecurityAgency/ghidra": {
+  "latest_tag": "Ghidra_12.2_build",
+  "tag_count": 60
+ },
+ "https://github.com/OJ/gobuster": {
+  "latest_tag": "v3.8.2",
+  "tag_count": 24
+ },
+ "https://github.com/ReFirmLabs/binwalk": {
+  "latest_tag": "v3.1.0",
+  "tag_count": 12
+ },
+ "https://github.com/VSCodium/vscodium": {
+  "latest_tag": "1.143.17232",
+  "tag_count": 275
+ },
+ "https://github.com/VirusTotal/yara": {
+  "latest_tag": "v4.6.0",
+  "tag_count": 57
+ },
+ "https://github.com/WebAssembly/wabt": {
+  "latest_tag": "1.0.42",
+  "tag_count": 49
+ },
+ "https://github.com/a16z/halmos": {
+  "latest_tag": "v0.3.3",
+  "tag_count": 35
+ },
+ "https://github.com/alefragnani/vscode-bookmarks": {
+  "latest_tag": "v14.1.1",
+  "tag_count": 18
+ },
+ "https://github.com/algorand/sandbox": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/aliyun/aliyun-cli": {
+  "latest_tag": "v3.5.3",
+  "tag_count": 368
+ },
+ "https://github.com/anza-xyz/agave": {
+  "latest_tag": "v4.4.1",
+  "tag_count": 203
+ },
+ "https://github.com/aquasecurity/cloudsploit": {
+  "latest_tag": "v3.10.0",
+  "tag_count": 9
+ },
+ "https://github.com/aws/aws-cli": {
+  "latest_tag": "2.40.3",
+  "tag_count": 3527
+ },
+ "https://github.com/bapowell/python-mqtt-client-shell": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/capstone-engine/capstone": {
+  "latest_tag": "5.0.9",
+  "tag_count": 56
+ },
+ "https://github.com/cargo-generate/cargo-generate": {
+  "latest_tag": "v0.26.0",
+  "tag_count": 75
+ },
+ "https://github.com/cdump/evmole": {
+  "latest_tag": "0.9.4",
+  "tag_count": 43
+ },
+ "https://github.com/chromium/chromium": {
+  "latest_tag": "160.0.8161.1",
+  "tag_count": 39973
+ },
+ "https://github.com/conda/conda": {
+  "latest_tag": "26.10.0",
+  "tag_count": 336
+ },
+ "https://github.com/cosmos/cosmos-sdk": {
+  "latest_tag": "ics23/go/v0.45.9",
+  "tag_count": 752
+ },
+ "https://github.com/craigz28/firmwalker": {
+  "error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+ },
+ "https://github.com/crytic/echidna": {
+  "latest_tag": "v2.4.0",
+  "tag_count": 44
+ },
+ "https://github.com/crytic/medusa": {
+  "latest_tag": "v1.5.1",
+  "tag_count": 20
+ },
+ "https://github.com/crytic/slither": {
+  "latest_tag": "0.11.6",
+  "tag_count": 48
+ },
+ "https://github.com/crytic/solc-select": {
+  "latest_tag": "v.1.2.0",
+  "tag_count": 10
+ },
+ "https://github.com/curl/curl": {
+  "latest_tag": "curl-8_23_0",
+  "tag_count": 220
+ },
+ "https://github.com/derailed/popeye": {
+  "latest_tag": "v0.22.1",
+  "tag_count": 71
+ },
+ "https://github.com/diem/whackadep": {
+  "latest_tag": "depdive-v0.1.0",
+  "tag_count": 1
+ },
+ "https://github.com/digitalocean/doctl": {
+  "latest_tag": "v2.5.0",
+  "tag_count": 355
+ },
+ "https://github.com/docker/cli": {
+  "latest_tag": "v29.9.3",
+  "tag_count": 332
+ },
+ "https://github.com/docker/compose": {
+  "latest_tag": "v5.7.1",
+  "tag_count": 310
+ },
+ "https://github.com/dominikh/go-tools": {
+  "latest_tag": "2026.2.2",
+  "tag_count": 96
+ },
+ "https://github.com/drahnr/cargo-spellcheck": {
+  "latest_tag": "v0.15.7",
+  "tag_count": 108
+ },
+ "https://github.com/dtolnay/cargo-expand": {
+  "latest_tag": "1.0.127",
+  "tag_count": 182
+ },
+ "https://github.com/eclipse/mosquitto": {
+  "latest_tag": "v2.1.2",
+  "tag_count": 78
+ },
+ "https://github.com/epi052/feroxbuster": {
+  "latest_tag": "v2.14.0",
+  "tag_count": 83
+ },
+ "https://github.com/eth-brownie/brownie": {
+  "latest_tag": "v1.22.2",
+  "tag_count": 139
+ },
+ "https://github.com/ethereum/go-ethereum": {
+  "latest_tag": "v1.17.10",
+  "tag_count": 281
+ },
+ "https://github.com/ethereum/hevm": {
+  "latest_tag": "release/0.58.0",
+  "tag_count": 34
+ },
+ "https://github.com/ethereum/remix-project": {
+  "latest_tag": "v2.6.14",
+  "tag_count": 224
+ },
+ "https://github.com/ethereum/solidity": {
+  "latest_tag": "v0.8.38",
+  "tag_count": 140
+ },
+ "https://github.com/expliot-framework/expliot": {
+  "latest_tag": "0.9.8",
+  "tag_count": 9
+ },
+ "https://github.com/ffuf/ffuf": {
+  "latest_tag": "v2.3.0",
+  "tag_count": 30
+ },
+ "https://github.com/foundry-rs/foundry": {
+  "latest_tag": "v1.9.0",
+  "tag_count": 1027
+ },
+ "https://github.com/frida/frida": {
+  "latest_tag": "17.26.3",
+  "tag_count": 856
+ },
+ "https://github.com/geiger-rs/cargo-geiger": {
+  "latest_tag": "geiger-0.14.0",
+  "tag_count": 52
+ },
+ "https://github.com/gitkraken/vscode-gitlens": {
+  "latest_tag": "v19.6.0",
+  "tag_count": 610
+ },
+ "https://github.com/gitleaks/gitleaks": {
+  "latest_tag": "v8.30.1",
+  "tag_count": 191
+ },
+ "https://github.com/go-delve/delve": {
+  "latest_tag": "v1.27.2",
+  "tag_count": 62
+ },
+ "https://github.com/golang/vscode-go": {
+  "latest_tag": "v0.59.0",
+  "tag_count": 238
+ },
+ "https://github.com/golangci/golangci-lint": {
+  "latest_tag": "v2.15.0",
+  "tag_count": 207
+ },
+ "https://github.com/hahwul/dalfox": {
+  "latest_tag": "v3.3.0",
+  "tag_count": 82
+ },
+ "https://github.com/heyAyushh/vscode-solana": {
+  "latest_tag": "v0.2.6",
+  "tag_count": 4
+ },
+ "https://github.com/hktalent/scan4all": {
+  "latest_tag": "2.9.1",
+  "tag_count": 32
+ },
+ "https://github.com/holmgr/cargo-sweep": {
+  "latest_tag": "v0.8.0",
+  "tag_count": 11
+ },
+ "https://github.com/hugsy/gef": {
+  "latest_tag": "2026.01",
+  "tag_count": 19
+ },
+ "https://github.com/iBotPeaches/Apktool": {
+  "latest_tag": "v3.0.3",
+  "tag_count": 54
+ },
+ "https://github.com/inconshreveable/ngrok": {
+  "latest_tag": "1.7.1",
+  "tag_count": 21
+ },
+ "https://github.com/inguardians/peirates": {
+  "latest_tag": "v1.29",
+  "tag_count": 88
+ },
+ "https://github.com/internetwache/GitTools": {
+  "latest_tag": "v0.0.1",
+  "tag_count": 1
+ },
+ "https://github.com/jlauinger/go-geiger": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/jplatte/cargo-depgraph": {
+  "latest_tag": "v1.6.0",
+  "tag_count": 14
+ },
+ "https://github.com/juanfranblanco/vscode-solidity": {
+  "latest_tag": "0.0.187",
+  "tag_count": 2
+ },
+ "https://github.com/kbknapp/cargo-outdated": {
+  "latest_tag": "v0.19.0",
+  "tag_count": 43
+ },
+ "https://github.com/kisielk/errcheck": {
+  "latest_tag": "v1.30.0",
+  "tag_count": 18
+ },
+ "https://github.com/lc/gau": {
+  "latest_tag": "v2.2.4",
+  "tag_count": 26
+ },
+ "https://github.com/llvm/llvm-project": {
+  "latest_tag": "llvmorg-23.1.5",
+  "tag_count": 330
+ },
+ "https://github.com/luser/rustfilt": {
+  "latest_tag": "0.2.1",
+  "tag_count": 3
+ },
+ "https://github.com/mdempsky/unconvert": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/meltedblocks/code-snippet-for-report": {
+  "latest_tag": "v0.0.6",
+  "tag_count": 7
+ },
+ "https://github.com/mitmproxy/mitmproxy": {
+  "latest_tag": "v12.3.1",
+  "tag_count": 123
+ },
+ "https://github.com/move-language/move": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/nccgroup/ScoutSuite": {
+  "latest_tag": "5.14.0",
+  "tag_count": 66
+ },
+ "https://github.com/near/near-cli": {
+  "latest_tag": "v4.0.13",
+  "tag_count": 119
+ },
+ "https://github.com/neovim/neovim": {
+  "latest_tag": "v0.12.6",
+  "tag_count": 64
+ },
+ "https://github.com/nmap/nmap": {
+  "latest_tag": "v7.992",
+  "tag_count": 2
+ },
+ "https://github.com/nodejs/node": {
+  "latest_tag": "v26.13.1",
+  "tag_count": 976
+ },
+ "https://github.com/paritytech/polkadot-sdk": {
+  "latest_tag": "polkadot-v1.25.2",
+  "tag_count": 538
+ },
+ "https://github.com/polkadot-js/apps": {
+  "latest_tag": "v0.171.1",
+  "tag_count": 142
+ },
+ "https://github.com/projectdiscovery/httpx": {
+  "latest_tag": "v1.12.0",
+  "tag_count": 68
+ },
+ "https://github.com/projectdiscovery/nuclei": {
+  "latest_tag": "v3.11.1",
+  "tag_count": 147
+ },
+ "https://github.com/protofire/solhint": {
+  "latest_tag": "v6.2.5",
+  "tag_count": 67
+ },
+ "https://github.com/prowler-cloud/prowler": {
+  "latest_tag": "5.49.0",
+  "tag_count": 229
+ },
+ "https://github.com/pyenv/pyenv": {
+  "latest_tag": "v2.8.15",
+  "tag_count": 254
+ },
+ "https://github.com/python/cpython": {
+  "latest_tag": "v3.16.0a2",
+  "tag_count": 686
+ },
+ "https://github.com/qjebbs/vscode-plantuml": {
+  "latest_tag": "v2.18.0",
+  "tag_count": 87
+ },
+ "https://github.com/radareorg/radare2": {
+  "latest_tag": "6.2.6",
+  "tag_count": 133
+ },
+ "https://github.com/raineorshine/solgraph": {
+  "latest_tag": "v1.0.2",
+  "tag_count": 15
+ },
+ "https://github.com/rizinorg/rizin": {
+  "latest_tag": "v0.9.1",
+  "tag_count": 31
+ },
+ "https://github.com/rust-bitcoin/rust-bitcoin": {
+  "latest_tag": "base58ck-0.5.0",
+  "tag_count": 168
+ },
+ "https://github.com/rust-fuzz/afl.rs": {
+  "latest_tag": "v0.17.1",
+  "tag_count": 48
+ },
+ "https://github.com/rust-fuzz/cargo-fuzz": {
+  "latest_tag": "0.13.2",
+  "tag_count": 38
+ },
+ "https://github.com/rust-fuzz/honggfuzz-rs": {
+  "latest_tag": "v0.5.62",
+  "tag_count": 69
+ },
+ "https://github.com/rust-lang/miri": {
+  "latest_tag": null,
+  "tag_count": 0
+ },
+ "https://github.com/rust-lang/rust-analyzer": {
+  "latest_tag": "2026-08-17.4",
+  "tag_count": 370
+ },
+ "https://github.com/rust-lang/rust-clippy": {
+  "latest_tag": "rust-1.100.0",
+  "tag_count": 229
+ },
+ "https://github.com/rust-lang/rustfix": {
+  "latest_tag": "v0.6.1",
+  "tag_count": 17
+ },
+ "https://github.com/rust-lang/rustfmt": {
+  "latest_tag": "v1.10.0",
+  "tag_count": 129
+ },
+ "https://github.com/rustsec/rustsec": {
+  "latest_tag": "cargo-lock/v11.1.0",
+  "tag_count": 151
+ },
+ "https://github.com/ryu1kn/vscode-partial-diff": {
+  "latest_tag": "v1.4.6",
+  "tag_count": 16
+ },
+ "https://github.com/s0md3v/Arjun": {
+  "latest_tag": "2.2.7",
+  "tag_count": 19
+ },
+ "https://github.com/securego/gosec": {
+  "latest_tag": "v2.30.0",
+  "tag_count": 70
+ },
+ "https://github.com/semgrep/semgrep": {
+  "latest_tag": "v1.185.0",
+  "tag_count": 375
+ },
+ "https://github.com/sensepost/objection": {
+  "latest_tag": "1.12.5",
+  "tag_count": 80
+ },
+ "https://github.com/serayuzgur/crates": {
+  "latest_tag": "v.0.6.6",
+  "tag_count": 25
+ },
+ "https://github.com/sfackler/cargo-tree": {
+  "latest_tag": "v0.29.0",
+  "tag_count": 37
+ },
+ "https://github.com/skylot/jadx": {
+  "latest_tag": "v1.5.6",
+  "tag_count": 36
+ },
+ "https://github.com/sonatype-nexus-community/nancy": {
+  "latest_tag": "v2.1.1",
+  "tag_count": 134
+ },
+ "https://github.com/substrate-developer-hub/substrate-front-end-template": {
+  "latest_tag": "v3.0.0+monthly-2021-05",
+  "tag_count": 26
+ },
+ "https://github.com/substrate-developer-hub/substrate-node-template": {
+  "error": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+ },
+ "https://github.com/sullo/nikto": {
+  "latest_tag": "2.6.1",
+  "tag_count": 6
+ },
+ "https://github.com/taiki-e/cargo-llvm-cov": {
+  "latest_tag": "v0.9.1",
+  "tag_count": 123
+ },
+ "https://github.com/threat9/routersploit": {
+  "latest_tag": "v3.4.7",
+  "tag_count": 16
+ },
+ "https://github.com/tintinweb/vscode-inline-bookmarks": {
+  "latest_tag": "v0.1.0",
+  "tag_count": 19
+ },
+ "https://github.com/tintinweb/vscode-interactive-graphviz": {
+  "latest_tag": "v0.3.5",
+  "tag_count": 21
+ },
+ "https://github.com/tintinweb/vscode-solidity-flattener": {
+  "latest_tag": "v0.0.11",
+  "tag_count": 5
+ },
+ "https://github.com/tintinweb/vscode-solidity-language": {
+  "latest_tag": "v0.0.7",
+  "tag_count": 3
+ },
+ "https://github.com/tintinweb/vscode-vyper": {
+  "latest_tag": "v0.1.0",
+  "tag_count": 13
+ },
+ "https://github.com/trailofbits/manticore": {
+  "latest_tag": "0.3.7",
+  "tag_count": 28
+ },
+ "https://github.com/trailofbits/siderophile": {
+  "latest_tag": "v0.2.1",
+  "tag_count": 7
+ },
+ "https://github.com/trufflesuite/ganache": {
+  "latest_tag": "ganache@7.9.2",
+  "tag_count": 176
+ },
+ "https://github.com/trufflesuite/ganache-ui": {
+  "latest_tag": "v2.7.1",
+  "tag_count": 69
+ },
+ "https://github.com/trufflesuite/truffle": {
+  "latest_tag": "@truffle/debugger@12.1.5",
+  "tag_count": 6531
+ },
+ "https://github.com/turbot/steampipe": {
+  "latest_tag": "v2.5.0",
+  "tag_count": 505
+ },
+ "https://github.com/vadimcn/vscode-lldb": {
+  "latest_tag": "v1.12.3",
+  "tag_count": 102
+ },
+ "https://github.com/vanhauser-thc/thc-hydra": {
+  "latest_tag": "v9.7",
+  "tag_count": 15
+ },
+ "https://github.com/willcrichton/flowistry": {
+  "latest_tag": "v0.5.44",
+  "tag_count": 75
+ },
+ "https://github.com/wwwg/wasmdec": {
+  "latest_tag": "1.2.1",
+  "tag_count": 3
+ },
+ "https://github.com/xd009642/tarpaulin": {
+  "latest_tag": "0.37.6",
+  "tag_count": 127
+ },
+ "https://github.com/zaproxy/zaproxy": {
+  "latest_tag": "v2.17.0",
+  "tag_count": 618
+ }
+}

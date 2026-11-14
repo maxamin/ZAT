@@ -1,0 +1,500 @@
+{
+  "schema": "zport-report\/v1",
+  "generated_at": "2026-11-14T19:46:35.740Z",
+  "tool": {
+    "app": "ZPort Workbench",
+    "app_version": "0.1.0",
+    "module": "solidity",
+    "engine": "libzevm",
+    "engine_version": "0.1.0"
+  },
+  "execution": {
+    "mode": "local-native",
+    "abi": "x86_64",
+    "android_api": 36,
+    "device": "Google sdk_gphone64_x86_64",
+    "duration_ms": 5960
+  },
+  "input": {
+    "operation": "solidity.compile_analyze",
+    "source": "sample",
+    "size": 888,
+    "sha256": "9572b470fa5db027850451d3bfd413e613d03fdff00aa0b6ef47819dd1469145",
+    "params": {
+      "compiler": "soljson 0.8.28+commit.7893614a.Emscripten.clang",
+      "evmVersion": "cancun",
+      "optimizer": true,
+      "compiler_load_ms": 8270
+    }
+  },
+  "synthetic_input": true,
+  "result": {
+    "compile_ms": 5822,
+    "rules_ms": 50,
+    "errors": [
+      {
+        "component": "general",
+        "errorCode": "5159",
+        "formattedMessage": "Warning: \"selfdestruct\" has been deprecated. Note that, starting from the Cancun hard fork, the underlying opcode no longer deletes the code and data associated with an account and only transfers its Ether to the beneficiary, unless executed in the same transaction in which the contract was created (see EIP-6780). Any use in newly deployed contracts is strongly discouraged even if the new behavior is taken into account. Future changes to the EVM might further reduce the functionality of the opcode.\n  --> VulnerableVault.sol:16:32:\n   |\n16 |     function kill() external { selfdestruct(payable(msg.sender)); }\n   |                                ^^^^^^^^^^^^\n\n",
+        "message": "\"selfdestruct\" has been deprecated. Note that, starting from the Cancun hard fork, the underlying opcode no longer deletes the code and data associated with an account and only transfers its Ether to the beneficiary, unless executed in the same transaction in which the contract was created (see EIP-6780). Any use in newly deployed contracts is strongly discouraged even if the new behavior is taken into account. Future changes to the EVM might further reduce the functionality of the opcode.",
+        "severity": "warning",
+        "sourceLocation": {
+          "end": 721,
+          "file": "VulnerableVault.sol",
+          "start": 709
+        },
+        "type": "Warning"
+      },
+      {
+        "component": "general",
+        "errorCode": "9302",
+        "formattedMessage": "Warning: Return value of low-level calls not used.\n  --> VulnerableVault.sol:17:41:\n   |\n17 |     function ping(address t) external { t.call(\"\"); }\n   |                                         ^^^^^^^^^^\n\n",
+        "message": "Return value of low-level calls not used.",
+        "severity": "warning",
+        "sourceLocation": {
+          "end": 796,
+          "file": "VulnerableVault.sol",
+          "start": 786
+        },
+        "type": "Warning"
+      }
+    ],
+    "ast_rules": {
+      "engine": "zport-ast-rules",
+      "version": "0.2.0",
+      "rules": {
+        "tx-origin": "tx.origin used in an authorization condition",
+        "controlled-delegatecall": "delegatecall whose target or data comes from a function parameter (reported even when access-controlled, as Slither does)",
+        "suicidal": "selfdestruct reachable from an unprotected public\/external function",
+        "unchecked-lowlevel": "return value of low-level call discarded",
+        "unchecked-send": "return value of send() discarded",
+        "reentrancy-eth": "state variable read before and written after an external call that sends ether",
+        "reentrancy-benign": "state variable written (not read before) after an external call that sends ether",
+        "timestamp": "block.timestamp used in a comparison",
+        "weak-prng": "modulo over block.timestamp\/number\/blockhash",
+        "low-level-calls": "low-level call\/delegatecall\/staticcall used"
+      },
+      "findings": [
+        {
+          "rule": "low-level-calls",
+          "contract": "VulnerableVault",
+          "function": "withdraw",
+          "message": "low-level call\/delegatecall\/staticcall used",
+          "file": "VulnerableVault.sol",
+          "src": "379:29:0",
+          "line": 10
+        },
+        {
+          "rule": "reentrancy-eth",
+          "contract": "VulnerableVault",
+          "function": "withdraw",
+          "message": "state variable read before and written after an external call that sends ether",
+          "file": "VulnerableVault.sol",
+          "src": "439:24:0",
+          "line": 12
+        },
+        {
+          "rule": "tx-origin",
+          "contract": "VulnerableVault",
+          "function": "setOwner",
+          "message": "tx.origin used in an authorization condition",
+          "file": "VulnerableVault.sol",
+          "src": "523:18:0",
+          "line": 14
+        },
+        {
+          "rule": "low-level-calls",
+          "contract": "VulnerableVault",
+          "function": "exec",
+          "message": "low-level call\/delegatecall\/staticcall used",
+          "file": "VulnerableVault.sol",
+          "src": "636:25:0",
+          "line": 15
+        },
+        {
+          "rule": "controlled-delegatecall",
+          "contract": "VulnerableVault",
+          "function": "exec",
+          "message": "delegatecall whose target or data comes from a function parameter (reported even when access-controlled, as Slither does)",
+          "file": "VulnerableVault.sol",
+          "src": "636:25:0",
+          "line": 15
+        },
+        {
+          "rule": "suicidal",
+          "contract": "VulnerableVault",
+          "function": "kill",
+          "message": "selfdestruct reachable from an unprotected public\/external function",
+          "file": "VulnerableVault.sol",
+          "src": "709:33:0",
+          "line": 16
+        },
+        {
+          "rule": "low-level-calls",
+          "contract": "VulnerableVault",
+          "function": "ping",
+          "message": "low-level call\/delegatecall\/staticcall used",
+          "file": "VulnerableVault.sol",
+          "src": "786:10:0",
+          "line": 17
+        },
+        {
+          "rule": "unchecked-lowlevel",
+          "contract": "VulnerableVault",
+          "function": "ping",
+          "message": "return value of low-level call discarded",
+          "file": "VulnerableVault.sol",
+          "src": "786:10:0",
+          "line": 17
+        },
+        {
+          "rule": "timestamp",
+          "contract": "VulnerableVault",
+          "function": "lucky",
+          "message": "block.timestamp used in a comparison",
+          "file": "VulnerableVault.sol",
+          "src": "859:24:0",
+          "line": 18
+        },
+        {
+          "rule": "weak-prng",
+          "contract": "VulnerableVault",
+          "function": "lucky",
+          "message": "modulo over block.timestamp\/number\/blockhash",
+          "file": "VulnerableVault.sol",
+          "src": "859:19:0",
+          "line": 18
+        }
+      ]
+    },
+    "contracts": {
+      "VulnerableVault": {
+        "runtime_size": 1156,
+        "methodIdentifiers": {
+          "deposit()": "d0e30db0",
+          "deposits(address)": "fc7e286d",
+          "exec(address,bytes)": "be6002c2",
+          "kill()": "41c0e1b5",
+          "lucky()": "d9c291cf",
+          "owner()": "8da5cb5b",
+          "ping(address)": "14df9e43",
+          "setOwner(address)": "13af4035",
+          "withdraw()": "3ccfd60b"
+        },
+        "libzevm_analysis": {
+          "ok": true,
+          "size": 1156,
+          "codehash": "0x8c744cfd9b74ba5cb4523abbc91f4cad1c885b683e24e8b4815a40a1f4f625ed",
+          "pattern": null,
+          "metadata": {
+            "offset": 1103,
+            "length": 53,
+            "fields": {
+              "ipfs": {
+                "multihash": "0x1220b87d13c1a7e68361cb07bc85642856343dcded37ecee118a049386e8402c9bbc",
+                "cidv0": "QmakpLxCgVtt4KndNu7ZCzbP7pD3fbTgrDtsdju5aCHuab"
+              },
+              "solc": "0.8.28"
+            }
+          },
+          "code_size": 1103,
+          "instruction_count": 809,
+          "unknown_opcodes": 0,
+          "truncated_push": false,
+          "min_fork": "shanghai",
+          "fork_features": [
+            {
+              "op": "SHL",
+              "fork": "constantinople",
+              "count": 10
+            },
+            {
+              "op": "SHR",
+              "fork": "constantinople",
+              "count": 1
+            },
+            {
+              "op": "RETURNDATASIZE",
+              "fork": "byzantium",
+              "count": 12
+            },
+            {
+              "op": "RETURNDATACOPY",
+              "fork": "byzantium",
+              "count": 3
+            },
+            {
+              "op": "PUSH0",
+              "fork": "shanghai",
+              "count": 65
+            },
+            {
+              "op": "DELEGATECALL",
+              "fork": "homestead",
+              "count": 1
+            },
+            {
+              "op": "REVERT",
+              "fork": "byzantium",
+              "count": 22
+            }
+          ],
+          "notable_opcodes": [
+            {
+              "op": "SELFDESTRUCT",
+              "count": 1,
+              "pcs": [
+                237
+              ]
+            },
+            {
+              "op": "DELEGATECALL",
+              "count": 1,
+              "pcs": [
+                716
+              ]
+            },
+            {
+              "op": "ORIGIN",
+              "count": 1,
+              "pcs": [
+                443
+              ]
+            },
+            {
+              "op": "CALL",
+              "count": 2,
+              "pcs": [
+                508,
+                595
+              ]
+            },
+            {
+              "op": "SSTORE",
+              "count": 3,
+              "pcs": [
+                484,
+                676,
+                812
+              ]
+            }
+          ],
+          "selectors": [
+            {
+              "selector": "0x8da5cb5b",
+              "pc": 30,
+              "target": 238,
+              "target_valid": true
+            },
+            {
+              "selector": "0xbe6002c2",
+              "pc": 41,
+              "target": 298,
+              "target_valid": true
+            },
+            {
+              "selector": "0xd0e30db0",
+              "pc": 52,
+              "target": 329,
+              "target_valid": true
+            },
+            {
+              "selector": "0xd9c291cf",
+              "pc": 63,
+              "target": 337,
+              "target_valid": true
+            },
+            {
+              "selector": "0xfc7e286d",
+              "pc": 74,
+              "target": 373,
+              "target_valid": true
+            },
+            {
+              "selector": "0x13af4035",
+              "pc": 89,
+              "target": 136,
+              "target_valid": true
+            },
+            {
+              "selector": "0x14df9e43",
+              "pc": 100,
+              "target": 169,
+              "target_valid": true
+            },
+            {
+              "selector": "0x3ccfd60b",
+              "pc": 111,
+              "target": 200,
+              "target_valid": true
+            },
+            {
+              "selector": "0x41c0e1b5",
+              "pc": 122,
+              "target": 220,
+              "target_valid": true
+            }
+          ],
+          "selector_count": 9,
+          "jumpdest_count": 62,
+          "basic_blocks": 97,
+          "invalid_static_jumps": [],
+          "static_jumps": 54,
+          "invalid_static_jump_count": 0,
+          "opcode_histogram": {
+            "STOP": 1,
+            "ADD": 20,
+            "SUB": 12,
+            "MOD": 1,
+            "LT": 1,
+            "GT": 5,
+            "SLT": 2,
+            "SGT": 1,
+            "EQ": 14,
+            "ISZERO": 17,
+            "AND": 11,
+            "OR": 1,
+            "NOT": 4,
+            "SHL": 10,
+            "SHR": 1,
+            "KECCAK256": 4,
+            "ORIGIN": 1,
+            "CALLER": 4,
+            "CALLVALUE": 9,
+            "CALLDATALOAD": 4,
+            "CALLDATASIZE": 5,
+            "CALLDATACOPY": 1,
+            "RETURNDATASIZE": 12,
+            "RETURNDATACOPY": 3,
+            "TIMESTAMP": 1,
+            "POP": 49,
+            "MLOAD": 11,
+            "MSTORE": 23,
+            "SLOAD": 6,
+            "SSTORE": 3,
+            "JUMP": 33,
+            "JUMPI": 34,
+            "GAS": 3,
+            "JUMPDEST": 62,
+            "PUSH0": 65,
+            "PUSH1": 86,
+            "PUSH2": 72,
+            "PUSH4": 12,
+            "PUSH8": 2,
+            "DUP1": 32,
+            "DUP2": 34,
+            "DUP3": 15,
+            "DUP4": 7,
+            "DUP5": 10,
+            "DUP6": 2,
+            "DUP7": 4,
+            "DUP8": 1,
+            "SWAP1": 34,
+            "SWAP2": 21,
+            "SWAP3": 10,
+            "SWAP4": 3,
+            "SWAP6": 1,
+            "SWAP7": 1,
+            "CALL": 2,
+            "RETURN": 1,
+            "DELEGATECALL": 1,
+            "REVERT": 22,
+            "INVALID": 1,
+            "SELFDESTRUCT": 1
+          }
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule": "ZAST-low-level-calls",
+      "level": "note",
+      "message": "VulnerableVault.withdraw: low-level call\/delegatecall\/staticcall used",
+      "file": "VulnerableVault.sol",
+      "line": 10
+    },
+    {
+      "rule": "ZAST-reentrancy-eth",
+      "level": "warning",
+      "message": "VulnerableVault.withdraw: state variable read before and written after an external call that sends ether",
+      "file": "VulnerableVault.sol",
+      "line": 12
+    },
+    {
+      "rule": "ZAST-tx-origin",
+      "level": "warning",
+      "message": "VulnerableVault.setOwner: tx.origin used in an authorization condition",
+      "file": "VulnerableVault.sol",
+      "line": 14
+    },
+    {
+      "rule": "ZAST-low-level-calls",
+      "level": "note",
+      "message": "VulnerableVault.exec: low-level call\/delegatecall\/staticcall used",
+      "file": "VulnerableVault.sol",
+      "line": 15
+    },
+    {
+      "rule": "ZAST-controlled-delegatecall",
+      "level": "warning",
+      "message": "VulnerableVault.exec: delegatecall whose target or data comes from a function parameter (reported even when access-controlled, as Slither does)",
+      "file": "VulnerableVault.sol",
+      "line": 15
+    },
+    {
+      "rule": "ZAST-suicidal",
+      "level": "warning",
+      "message": "VulnerableVault.kill: selfdestruct reachable from an unprotected public\/external function",
+      "file": "VulnerableVault.sol",
+      "line": 16
+    },
+    {
+      "rule": "ZAST-low-level-calls",
+      "level": "note",
+      "message": "VulnerableVault.ping: low-level call\/delegatecall\/staticcall used",
+      "file": "VulnerableVault.sol",
+      "line": 17
+    },
+    {
+      "rule": "ZAST-unchecked-lowlevel",
+      "level": "warning",
+      "message": "VulnerableVault.ping: return value of low-level call discarded",
+      "file": "VulnerableVault.sol",
+      "line": 17
+    },
+    {
+      "rule": "ZAST-timestamp",
+      "level": "note",
+      "message": "VulnerableVault.lucky: block.timestamp used in a comparison",
+      "file": "VulnerableVault.sol",
+      "line": 18
+    },
+    {
+      "rule": "ZAST-weak-prng",
+      "level": "note",
+      "message": "VulnerableVault.lucky: modulo over block.timestamp\/number\/blockhash",
+      "file": "VulnerableVault.sol",
+      "line": 18
+    },
+    {
+      "rule": "ZEVM-OP-SELFDESTRUCT",
+      "level": "warning",
+      "message": "[VulnerableVault bytecode] SELFDESTRUCT appears 1x (first pcs: [237])",
+      "pc": 237
+    },
+    {
+      "rule": "ZEVM-OP-DELEGATECALL",
+      "level": "note",
+      "message": "[VulnerableVault bytecode] DELEGATECALL appears 1x (first pcs: [716])",
+      "pc": 716
+    },
+    {
+      "rule": "ZEVM-OP-ORIGIN",
+      "level": "note",
+      "message": "[VulnerableVault bytecode] ORIGIN appears 1x (first pcs: [443])",
+      "pc": 443
+    }
+  ],
+  "disclaimer": "Research build; not an official ZIION release. Findings are static observations, not proof of exploitability."
+}

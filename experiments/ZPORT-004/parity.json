@@ -1,0 +1,116 @@
+{
+ "slither": "0.11.6",
+ "solc": "0.8.28",
+ "fixtures": [
+  "Router.sol",
+  "SafeVault.sol",
+  "Token.sol",
+  "Tricky.sol",
+  "VulnerableVault.sol"
+ ],
+ "implemented_detectors": [
+  "tx-origin",
+  "controlled-delegatecall",
+  "suicidal",
+  "unchecked-lowlevel",
+  "unchecked-send",
+  "reentrancy-eth",
+  "reentrancy-benign",
+  "timestamp",
+  "weak-prng",
+  "low-level-calls"
+ ],
+ "tp": 20,
+ "fp": 0,
+ "fn": 0,
+ "precision": 1.0,
+ "recall": 1.0,
+ "per_detector": {
+  "tx-origin": {
+   "slither": 2,
+   "zport": 2,
+   "tp": 2,
+   "missed": [],
+   "extra": []
+  },
+  "controlled-delegatecall": {
+   "slither": 3,
+   "zport": 3,
+   "tp": 3,
+   "missed": [],
+   "extra": []
+  },
+  "suicidal": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "unchecked-lowlevel": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "unchecked-send": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "reentrancy-eth": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "reentrancy-benign": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "timestamp": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "weak-prng": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "low-level-calls": {
+   "slither": 8,
+   "zport": 8,
+   "tp": 8,
+   "missed": [],
+   "extra": []
+  }
+ },
+ "slither_detectors_not_covered": {
+  "locked-ether": 1,
+  "assembly": 1,
+  "solc-version": 4,
+  "naming-convention": 1,
+  "redundant-statements": 5,
+  "events-access": 1,
+  "missing-zero-check": 6,
+  "immutable-states": 2,
+  "arbitrary-send-eth": 1,
+  "incorrect-equality": 1
+ },
+ "zport_timing_ms": {
+  "compile": 929,
+  "rules": 47
+ }
+}

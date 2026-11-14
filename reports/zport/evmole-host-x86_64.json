@@ -1,0 +1,142 @@
+{
+ "label": "host-x86_64",
+ "evmole": "0.9.4",
+ "contracts": 12,
+ "tp": 120,
+ "fp": 0,
+ "fn": 0,
+ "precision": 1.0,
+ "recall": 1.0,
+ "arguments_exact": "114/120",
+ "total_ms": 4.02,
+ "per_contract": [
+  {
+   "id": "0.8.19/Token/runtime",
+   "truth": 6,
+   "found": 6,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.19/VulnerableVault/runtime",
+   "truth": 9,
+   "found": 9,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28/Router/runtime",
+   "truth": 20,
+   "found": 20,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": [
+    [
+     "0x38ed1739",
+     "(uint256,uint256,uint256[],address,uint256)",
+     "(uint256,uint256,address[],address,uint256)"
+    ],
+    [
+     "0x3f707e6b",
+     "(uint256[])",
+     "((address,uint256,bytes)[])"
+    ],
+    [
+     "0xd505accf",
+     "(address,address,uint256,uint256,uint8,uint256,uint256)",
+     "(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ]
+   ]
+  },
+  {
+   "id": "0.8.28/SafeVault/runtime",
+   "truth": 10,
+   "found": 10,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28/Token/runtime",
+   "truth": 6,
+   "found": 6,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28/Tricky/runtime",
+   "truth": 9,
+   "found": 9,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28/VulnerableVault/runtime",
+   "truth": 9,
+   "found": 9,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28-ir/Router/runtime",
+   "truth": 20,
+   "found": 20,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": [
+    [
+     "0x38ed1739",
+     "(uint256,uint256,uint256[],address,uint256)",
+     "(uint256,uint256,address[],address,uint256)"
+    ],
+    [
+     "0x3f707e6b",
+     "(uint256[])",
+     "((address,uint256,bytes)[])"
+    ],
+    [
+     "0xd505accf",
+     "(address,address,uint256,uint256,uint8,uint256,uint256)",
+     "(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ]
+   ]
+  },
+  {
+   "id": "0.8.28-ir/Token/runtime",
+   "truth": 6,
+   "found": 6,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "0.8.28-ir/VulnerableVault/runtime",
+   "truth": 9,
+   "found": 9,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "heldout/Auction/runtime",
+   "truth": 9,
+   "found": 9,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  },
+  {
+   "id": "heldout/Proxyish/runtime",
+   "truth": 7,
+   "found": 7,
+   "missed": [],
+   "extra": [],
+   "arg_mismatches": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[profile.default]
+src = "src"
+out = "out"
+cache_path = "cache"
+offline = false
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "ipfs"
+cbor_metadata = true
+
+[profile.default.fmt]
+line_length = 120

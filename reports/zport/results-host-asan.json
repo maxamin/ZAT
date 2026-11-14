@@ -1,0 +1,363 @@
+{
+ "label": "host-asan",
+ "when": "2026-11-14T07:34:19-0800",
+ "target": "engines/evm/libzevm/build/asan/zevm",
+ "suites": {
+  "keccak": {
+   "cases": 303,
+   "pass": 303,
+   "fail_ids": [],
+   "seconds": 0.064
+  },
+  "abi-valid": {
+   "cases": 216,
+   "pass": 216,
+   "fails": [],
+   "seconds": 0.058
+  },
+  "abi-cast": {
+   "cases": 216,
+   "agree": 204,
+   "disagree": [],
+   "disagree_count": 0,
+   "cast_failed_count": 12,
+   "cast_failed": [
+    {
+     "id": "emptyArgs()#0",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#1",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#2",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#3",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#4",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#5",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#6",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#7",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#8",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#9",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#10",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    },
+    {
+     "id": "emptyArgs()#11",
+     "cast_error": "",
+     "zevm_ok": true,
+     "zevm_matches_eth_abi": true
+    }
+   ],
+   "seconds": 0.056
+  },
+  "abi-malformed": {
+   "cases": 309,
+   "oracle_accepts": 112,
+   "oracle_rejects": 197,
+   "agree": 309,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "seconds": 0.063
+  },
+  "disasm": {
+   "rows": 73,
+   "instruction_boundary_mismatch_rows": [],
+   "classes": {
+    "exact": 29187,
+    "alias": 31,
+    "future_opcode_unknown_to_zevm": 139,
+    "truncated_push_rendering": 37,
+    "other": 0
+   },
+   "other_diffs": [],
+   "future_opcodes": {
+    "SLOTNUM": "EIP-7843 (proposed, Amsterdam)",
+    "DUPN": "EIP-8024 (proposed)",
+    "SWAPN": "EIP-8024 (proposed)",
+    "EXCHANGE": "EIP-8024 (proposed)"
+   },
+   "seconds": 0.092
+  },
+  "selectors": {
+   "contracts": 12,
+   "tp": 120,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "metadata_solc_match": "12/12",
+   "per_contract": [
+    {
+     "id": "0.8.19/Token/runtime",
+     "truth": 6,
+     "found": 6,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.19",
+     "artifact_solc": "0.8.19+commit.7dd6d404",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "constantinople",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.19/VulnerableVault/runtime",
+     "truth": 9,
+     "found": 9,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.19",
+     "artifact_solc": "0.8.19+commit.7dd6d404",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "constantinople",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28/Router/runtime",
+     "truth": 20,
+     "found": 20,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "cancun",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28/SafeVault/runtime",
+     "truth": 10,
+     "found": 10,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28/Token/runtime",
+     "truth": 6,
+     "found": 6,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28/Tricky/runtime",
+     "truth": 9,
+     "found": 9,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28/VulnerableVault/runtime",
+     "truth": 9,
+     "found": 9,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28-ir/Router/runtime",
+     "truth": 20,
+     "found": 20,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "cancun",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28-ir/Token/runtime",
+     "truth": 6,
+     "found": 6,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "0.8.28-ir/VulnerableVault/runtime",
+     "truth": 9,
+     "found": 9,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "shanghai",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "heldout/Auction/runtime",
+     "truth": 9,
+     "found": 9,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "cancun",
+     "invalid_static_jumps": 0
+    },
+    {
+     "id": "heldout/Proxyish/runtime",
+     "truth": 7,
+     "found": 7,
+     "missed": [],
+     "extra": [],
+     "metadata_solc": "0.8.28",
+     "artifact_solc": "0.8.28+commit.7893614a",
+     "solc_match": true,
+     "invalid_targets": 0,
+     "min_fork": "cancun",
+     "invalid_static_jumps": 0
+    }
+   ],
+   "seconds": 0.025
+  },
+  "robustness": {
+   "cases": 12,
+   "results": [
+    {
+     "req": "decode\tf(uint256\t0x00",
+     "ok": false,
+     "error": "unterminated tuple"
+    },
+    {
+     "req": "decode\t(\t0x",
+     "ok": false,
+     "error": "signature must start with a function name"
+    },
+    {
+     "req": "decode\tf(uint256[99999999999])\t0x00000000",
+     "ok": false,
+     "error": "fixed array length too large"
+    },
+    {
+     "req": "params\t(bytes)\t000000000000000000000000000000000000000000000",
+     "ok": false,
+     "error": "offset/length out of range (at byte 32)"
+    },
+    {
+     "req": "params\t(uint256[])\t00000000000000000000000000000000000000000",
+     "ok": false,
+     "error": "offset/length exceeds data size (at byte 32)"
+    },
+    {
+     "req": "params\t(((((((((((((((((((((((((((((((((((((((((uint8)))))))",
+     "ok": false,
+     "error": "type nesting too deep"
+    },
+    {
+     "req": "decode\tf(fixed128x18)\t0x00",
+     "ok": false,
+     "error": "fixed/ufixed types are not supported"
+    },
+    {
+     "req": "params\t(string)\t00000000000000000000000000000000000000000000",
+     "ok": false,
+     "error": "string is not valid UTF-8 (at byte 64)"
+    },
+    {
+     "req": "disasm\t7f",
+     "ok": true,
+     "error": null
+    },
+    {
+     "req": "analyze\t0000ffff",
+     "ok": true,
+     "error": null
+    },
+    {
+     "req": "analyze\tzz",
+     "ok": false,
+     "error": "malformed hex input"
+    },
+    {
+     "req": "params\t(()[])\t0000000000000000000000000000000000000000000000",
+     "ok": false,
+     "error": "offset/length exceeds data size (at byte 32)"
+    }
+   ],
+   "seconds": 0.02
+  }
+ }
+}

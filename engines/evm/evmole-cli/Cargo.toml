@@ -1,0 +1,17 @@
+# ZPORT-006: thin CLI around evmole (MIT, third_party/evmole-0.9.4) for Android ARM64 / x86_64.
+[package]
+name = "zport-evmole"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+evmole = { path = "../../../third_party/evmole-0.9.4", default-features = false }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+opt-level = 3
+panic = "abort"

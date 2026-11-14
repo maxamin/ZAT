@@ -1,0 +1,119 @@
+{
+ "slither": "0.11.6",
+ "solc": "0.8.28",
+ "fixtures": [
+  "Auction.sol",
+  "Proxyish.sol"
+ ],
+ "implemented_detectors": [
+  "tx-origin",
+  "controlled-delegatecall",
+  "suicidal",
+  "unchecked-lowlevel",
+  "unchecked-send",
+  "reentrancy-eth",
+  "reentrancy-benign",
+  "timestamp",
+  "weak-prng",
+  "low-level-calls"
+ ],
+ "tp": 12,
+ "fp": 0,
+ "fn": 2,
+ "precision": 1.0,
+ "recall": 0.8571,
+ "per_detector": {
+  "tx-origin": {
+   "slither": 0,
+   "zport": 0,
+   "tp": 0,
+   "missed": [],
+   "extra": []
+  },
+  "controlled-delegatecall": {
+   "slither": 2,
+   "zport": 1,
+   "tp": 1,
+   "missed": [
+    [
+     "controlled-delegatecall",
+     "Proxyish",
+     "fallback"
+    ]
+   ],
+   "extra": []
+  },
+  "suicidal": {
+   "slither": 1,
+   "zport": 0,
+   "tp": 0,
+   "missed": [
+    [
+     "suicidal",
+     "Auction",
+     "close"
+    ]
+   ],
+   "extra": []
+  },
+  "unchecked-lowlevel": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "unchecked-send": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "reentrancy-eth": {
+   "slither": 2,
+   "zport": 2,
+   "tp": 2,
+   "missed": [],
+   "extra": []
+  },
+  "reentrancy-benign": {
+   "slither": 0,
+   "zport": 0,
+   "tp": 0,
+   "missed": [],
+   "extra": []
+  },
+  "timestamp": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "weak-prng": {
+   "slither": 1,
+   "zport": 1,
+   "tp": 1,
+   "missed": [],
+   "extra": []
+  },
+  "low-level-calls": {
+   "slither": 5,
+   "zport": 5,
+   "tp": 5,
+   "missed": [],
+   "extra": []
+  }
+ },
+ "slither_detectors_not_covered": {
+  "missing-zero-check": 5,
+  "reentrancy-unlimited-gas": 1,
+  "immutable-states": 3,
+  "arbitrary-send-eth": 1
+ },
+ "zport_timing_ms": {
+  "compile": 427,
+  "rules": 7
+ }
+}

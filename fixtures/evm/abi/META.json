@@ -1,0 +1,27 @@
+{
+  "generator": "harnesses/zport/gen_abi_fixtures.py",
+  "seed": 20261114,
+  "oracle": "eth_abi 5.2.0 decode(strict=True)",
+  "valid": 216,
+  "malformed": 309,
+  "signatures": [
+    "transfer(address,uint256)",
+    "approve(address,uint256)",
+    "transferFrom(address,address,uint256)",
+    "multicall(bytes[])",
+    "swapExactTokensForTokens(uint256,uint256,address[],address,uint256)",
+    "execute((address,uint256,bytes)[])",
+    "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+    "setApprovalForAll(address,bool)",
+    "f(uint8,uint16,uint24,uint32,uint64,uint128,uint160,uint248)",
+    "g(int8,int16,int32,int64,int128,int256,int40,int104)",
+    "h(bytes1,bytes2,bytes4,bytes8,bytes16,bytes20,bytes31,bytes32)",
+    "s(string,string[],bytes)",
+    "nested(uint256[][],string[2][],(uint8,(bool,bytes)[])[])",
+    "fixedArr(address[3],uint256[2][2],bool[1])",
+    "dynInStatic((string,uint256)[2],bytes[3])",
+    "emptyArgs()",
+    "deep(((((uint256)))))",
+    "mix(bool,int256,bytes,(address,string[],int8[2]),uint256[])"
+  ]
+}

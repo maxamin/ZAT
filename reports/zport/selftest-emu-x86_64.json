@@ -1,0 +1,38 @@
+{
+  "schema": "zport-selftest\/v1",
+  "engine_version": "0.1.0",
+  "abi": "x86_64",
+  "android_api": 36,
+  "device": "Google sdk_gphone64_x86_64",
+  "all_pass": true,
+  "suites": [
+    {
+      "name": "keccak",
+      "cases": 303,
+      "pass": 303,
+      "ms": 296,
+      "first_failures": []
+    },
+    {
+      "name": "abi-valid",
+      "cases": 216,
+      "pass": 216,
+      "ms": 44,
+      "first_failures": []
+    },
+    {
+      "name": "abi-malformed",
+      "cases": 309,
+      "pass": 309,
+      "ms": 41,
+      "first_failures": []
+    },
+    {
+      "name": "selectors",
+      "cases": 12,
+      "pass": 12,
+      "ms": 9,
+      "first_failures": []
+    }
+  ]
+}

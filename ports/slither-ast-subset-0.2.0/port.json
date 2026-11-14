@@ -1,0 +1,15 @@
+{
+  "port": "slither-ast-subset",
+  "version": "0.2.0",
+  "upstream": {"tool": "Slither", "repo": "https://github.com/crytic/slither", "reference_version": "0.11.6", "license": "AGPL-3.0",
+               "ziion_inclusion": "VERIFIED-IN-ZIION"},
+  "kind": "REIMPLEMENT_SUBSET (clean-room JS over solc AST; uses Slither detector names for comparison only, no Slither code)",
+  "engine": "engines/solidity/ast-rules/ast_rules.js",
+  "features": ["tx-origin", "controlled-delegatecall", "suicidal", "unchecked-lowlevel", "unchecked-send", "reentrancy-eth", "reentrancy-benign", "timestamp", "weak-prng", "low-level-calls"],
+  "omitted": ["~90 other Slither detectors", "SlithIR / data-flow", "inheritance-aware protection", "interprocedural analysis", "printers"],
+  "stages": {
+    "HOST_TESTED": ["sha256sum -c experiments/ZPORT-004/FROZEN-RULES.sha256", "python3 -I -c \"import json,sys;d=json.load(open('experiments/ZPORT-004/parity-heldout.json'));sys.exit(0 if d['precision']==1.0 else 1)\""],
+    "ANDROID_TESTED": ["python3 -I harnesses/zport/check_solidity.py reports/zport/solidity-emu-x86_64.json"],
+    "APK_INTEGRATED": ["test -f android/workbench/build/outputs/apk/release/workbench-release.apk"]
+  }
+}

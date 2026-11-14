@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- ZPORT-003/004 on-device runner. Served by the app itself from https://appassets.androidplatform.net/solc/
+     (WebViewClient.shouldInterceptRequest → APK assets; every other URL gets 404; the app has no INTERNET
+     permission). soljson + AST rules run in worker.js because Chromium forbids synchronous compilation or
+     instantiation of > 8 MB wasm modules on the main thread (found on the API 36 emulator). -->
+<meta charset="utf-8">
+<script>
+var zw = new Worker('worker.js');
+zw.onmessage = function (ev) {
+  var m = ev.data;
+  if (m.type === 'ready') ZBridge.ready(m.version);
+  else if (m.type === 'result') ZBridge.result(m.id, m.json);
+  else ZBridge.error(m.id || 0, m.error);
+};
+zw.onerror = function (e) { ZBridge.error(0, 'worker error: ' + (e.message || e)); };
+function zRun(id, input, texts) { zw.postMessage({ id: id, input: input, texts: texts }); }
+</script>

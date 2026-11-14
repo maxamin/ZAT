@@ -1,0 +1,13 @@
+.venv/
+.tools/
+**/build/
+**/target/
+android/.gradle/
+android/local.properties
+fixtures/evm/contracts/cache*/
+engines/fuzzing/zevm/run-host/
+experiments/ZPORT-003/out-*.json
+*.apk.idsig
+third_party/*/
+releases/**/*.apk
+releases/**/zevm-*

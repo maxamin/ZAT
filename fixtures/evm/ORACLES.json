@@ -1,0 +1,6 @@
+{
+  "cast": "cast Version: 1.9.0",
+  "cast_sha256_tarball": "8d17599b42e3139f1a9c171be3798c4ed8e743ae17b84cc3435e57bf2a51ae99",
+  "eth_abi": "5.2.0",
+  "keccak": "eth_utils 6.0.0 / pycryptodome"
+}

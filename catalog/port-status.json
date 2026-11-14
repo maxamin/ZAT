@@ -1,0 +1,1320 @@
+{
+ "meta": {
+  "generated_by": "scripts/build_inventory.py",
+  "docs_snapshot": "2026-11-14T14:38:17Z",
+  "ziion_release_documented": "23.2",
+  "vm_image_inspected": false,
+  "caveat": "Inclusion is verified against official ZIION documentation only; no ZIION VM image or package database was inspected in this session. Docs may differ from a given VM build.",
+  "counts": {
+   "verified": 145,
+   "external": 18
+  }
+ },
+ "status": [
+  {
+   "name": "Algorand Sandbox",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Anchor-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Confirm which Anchor ZIION installs (needs a VM inventory); implement Anchor IDL + discriminator decoding in the Solana module."
+  },
+  {
+   "name": "Chainbridge",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None for now."
+  },
+  {
+   "name": "Kurtosis Client",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Near-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Evaluate near-cli-rs offline subcommands after Rust Android toolchain exists."
+  },
+  {
+   "name": "Polkadot",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Build a SCALE/extrinsic decoder engine from parity-scale-codec + frame-metadata for aarch64-linux-android."
+  },
+  {
+   "name": "Polkadot-JS (Local)",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None beyond the SCALE decoder."
+  },
+  {
+   "name": "Polygon-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Cross-compile for android/arm64; list which subcommands work offline."
+  },
+  {
+   "name": "Solana-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZIION Solana Inspector: sBPF ELF + instruction data decoding using the native ELF engine."
+  },
+  {
+   "name": "Substrate Front End",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Substrate Node Template",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Brownie",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "No port. Cover its test/compile workflow through ZPORT-003 (solc) and a Foundry/anvil companion."
+  },
+  {
+   "name": "Certora-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion-only: phone can author/inspect .spec files and view prover reports produced on the host."
+  },
+  {
+   "name": "Foundry",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "HOST_TESTED",
+   "value": "high",
+   "next": "1) install rustup + aarch64-linux-android std and attempt `cargo build -p cast --target aarch64-linux-android` (ZPORT-006); 2) keep libzevm as the light engine.",
+   "subset_port": "engines/evm/libzevm (ZPORT-001, ZPORT-002)"
+  },
+  {
+   "name": "Ganache-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "Do not port; point users to anvil (Foundry) on a companion or a future Rust anvil build."
+  },
+  {
+   "name": "Ganache UI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Geth (Go-Ethereum)",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Cross-compile cmd/evm for android/arm64 and run `evm disasm` + `evm run` on ZPORT-002 corpus as a third oracle."
+  },
+  {
+   "name": "HEVM",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion integration only (run on host, import its counterexamples into the APK report view)."
+  },
+  {
+   "name": "Remix IDE (Local)",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "WASM_CANDIDATE",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZPORT-003: run soljson in a JS/WASM engine inside the APK, record supported versions and memory."
+  },
+  {
+   "name": "Scribble",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "After ZPORT-003, test running scribble's bundled JS against soljson output in the same JS engine."
+  },
+  {
+   "name": "Scribble-Generator",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Merge with Scribble."
+  },
+  {
+   "name": "Solc-Select",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Implement a soljson version manager inside the Solidity module once ZPORT-003 picks the runtime."
+  },
+  {
+   "name": "Truffle",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Manticore",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion only."
+  },
+  {
+   "name": "Mythril",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion integration; optionally test z3 Android build separately (shared by Mythril/Halmos/HEVM)."
+  },
+  {
+   "name": "Slither",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZPORT-004: embed CPython (python.org Android build or Chaquopy), import solc standard-JSON output, run detectors on fixtures/evm/contracts."
+  },
+  {
+   "name": "Solgraph",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Port with the Solidity Inspector's JS engine, or reimplement on the same parser."
+  },
+  {
+   "name": "Echidna",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion; on-device fuzzing explored instead with NDK libFuzzer (ZPORT-005) and Medusa-style Go fuzzing."
+  },
+  {
+   "name": "Clippy",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion."
+  },
+  {
+   "name": "Depdive",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Expand",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion."
+  },
+  {
+   "name": "Fix",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Fmt",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Generate",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Rustfilt",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Link rustc-demangle (or port its algorithm) into the native engine for symbol demangling."
+  },
+  {
+   "name": "Spellcheck",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Sweep",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Audit",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZPORT-006 candidate: build rustsec for aarch64-linux-android, scan Cargo.lock fixtures offline vs host cargo-audit."
+  },
+  {
+   "name": "Deny",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Accept host-generated metadata JSON as input; reuse rustsec DB from Audit."
+  },
+  {
+   "name": "DepGraph",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Fold into the Audit module as a lockfile graph view."
+  },
+  {
+   "name": "Geiger",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Port the syn-based counter for a user-selected source tree."
+  },
+  {
+   "name": "LLVM-Cov",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "MIRI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Outdated",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Siderophile",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Soteria",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "LICENSE_BLOCKED",
+   "stage": "BLOCKED",
+   "value": "medium",
+   "next": "None."
+  },
+  {
+   "name": "Tarpaulin",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Tree",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Merge into Audit module."
+  },
+  {
+   "name": "AFL.rs",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "After ZPORT-005 (libFuzzer), try an AFL++ persistent-mode harness of libzevm on device."
+  },
+  {
+   "name": "Fuzz",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZPORT-005 proves the C path first; then a Rust harness with --target aarch64-linux-android."
+  },
+  {
+   "name": "Honggfuzz-rs",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Evaluate after ZPORT-005."
+  },
+  {
+   "name": "ErrCheck",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion (or a future bundled GOROOT experiment shared by all Go linters)."
+  },
+  {
+   "name": "Go-Geiger",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion."
+  },
+  {
+   "name": "Golangci-lint",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion."
+  },
+  {
+   "name": "GoSec",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion."
+  },
+  {
+   "name": "Nancy",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Low priority: requires network and an external account; prefer offline OSV snapshot approach."
+  },
+  {
+   "name": "StaticCheck",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion."
+  },
+  {
+   "name": "Unconvert",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Companion."
+  },
+  {
+   "name": "Delve",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "ROOT_RESEARCH",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Evaluate on emulator (root shell) only; not in the non-root portfolio."
+  },
+  {
+   "name": "GDB with GEF",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "ROOT_RESEARCH",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Out of the non-root portfolio; LLDB from the NDK covers debuggable apps."
+  },
+  {
+   "name": "Ghidra with WASM plugin",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Long-term: cross-compile Ghidra's decompiler + one SLEIGH spec, feed it from the native engine."
+  },
+  {
+   "name": "Radare2",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Build libr for aarch64-linux-android; use as cross-check disassembler for the Native Binary Inspector."
+  },
+  {
+   "name": "WebAssembly Binary Toolkit (WABT)",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Cross-compile with NDK CMake (needs SDK cmake package) and add a WASM contract module."
+  },
+  {
+   "name": "WASMdeC",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Defer; WABT's wasm-decompile covers the need."
+  },
+  {
+   "name": "Alibaba CLI (aliyun)",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "AWS CLI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Azure CLI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "CloudSploit",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "DigitalOcean CLI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Google Cloud CLI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Peirates",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Popeye",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Prowler",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "ScoutSuite",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "SteamPipe",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope for the Web3 portfolio; no action."
+  },
+  {
+   "name": "Arjun",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "Burp Suite Community",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "LICENSE_BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Dalfox",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "FeroxBuster",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope."
+  },
+  {
+   "name": "Ffuf",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "Findomain",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "GAU",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "GitLeaks",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Cross-compile and evaluate its rule set against a synthetic secrets fixture; or reuse rules in a native scanner."
+  },
+  {
+   "name": "GitTools - Dumper, Extractor and Finder",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "GoBuster",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "httpX",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "Hydra",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "mitmproxy, mitmdump & mitmweb",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "nGrok",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "LICENSE_BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Nikto",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "Nmap",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope."
+  },
+  {
+   "name": "Nuclei",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "OWASP ZAP",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "REcollapse",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "Scan4All",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope; see per-tool notes for the few with offline value."
+  },
+  {
+   "name": "ADB",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope."
+  },
+  {
+   "name": "APKTool",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Reuse android-re-web3-lab engine (apk/dex/axml) once its CLI is stable instead of porting apktool."
+  },
+  {
+   "name": "BinWalk",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Out of the Web3 scope; possible native binary module add-on."
+  },
+  {
+   "name": "ExplIoT",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "FirmWalker",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Frida & Frida-Tools",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "ROOT_RESEARCH",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Root-research track only."
+  },
+  {
+   "name": "JADX CLI & GUI",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Spike: load jadx-core in an ART test app on the emulator with a small DEX."
+  },
+  {
+   "name": "MobSF",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "MobSFScan",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "Mosquitto",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Out of scope."
+  },
+  {
+   "name": "MQTT Client Shell",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "Objection",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "RouterSploit",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Covered by the separate Android research repos; see per-tool notes."
+  },
+  {
+   "name": "WireShark",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "ROOT_RESEARCH",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "7-Zip",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Not needed; Android libs suffice."
+  },
+  {
+   "name": "Chromium",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Conda",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "cURL",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Not needed."
+  },
+  {
+   "name": "Docker",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Docker Compose",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Firefox",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Nano",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Not needed."
+  },
+  {
+   "name": "neoVIM",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "Not needed."
+  },
+  {
+   "name": "Node.js",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Only if a JS-based tool cannot use the WebView JS engine."
+  },
+  {
+   "name": "Pyenv",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Python 3",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Measure an embedded CPython 3.13 build for ZPORT-004 (APK size, cold start, memory)."
+  },
+  {
+   "name": "VSCodium",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Anchor",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Bookmarks",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Code Snippet for Report",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "CodeLLDB",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Crates",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Dracula for Rust Theme",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "ETHover",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Even Better TOML",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Flowistry",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "GitLens",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Go",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Graphviz Interactive Preview",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Inline Bookmarks",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Partial Diff",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "PlantUML",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Rust-Analyzer",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "None."
+  },
+  {
+   "name": "Solidity",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Solidity Contract Flattener",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Solidity Language & Themes",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "Solidity Visual Developer",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Feature reference only for the Solidity Inspector."
+  },
+  {
+   "name": "Vyper",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "out-of-scope",
+   "next": "None as extensions."
+  },
+  {
+   "name": "ziion-cli",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None (VM management tool)."
+  },
+  {
+   "name": "FoxyProxy Extension for FireFox",
+   "inclusion": "VERIFIED-IN-ZIION",
+   "status": "BLOCKED",
+   "stage": "BLOCKED",
+   "value": "out-of-scope",
+   "next": "None."
+  },
+  {
+   "name": "Aderyn",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "After Rust Android toolchain: build its core against imported solc JSON."
+  },
+  {
+   "name": "Halmos",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion."
+  },
+  {
+   "name": "Medusa",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Cross-compile with host-precompiled artifacts as input; compare with ZPORT-005."
+  },
+  {
+   "name": "solc",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "ZPORT-003: compare NDK build of solc vs soljson-in-APK vs companion."
+  },
+  {
+   "name": "Solhint",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Run in the in-APK JS engine with ZPORT-003."
+  },
+  {
+   "name": "Surya",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "EMBEDDED_RUNTIME",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Same JS engine path."
+  },
+  {
+   "name": "Semgrep (smart-contract rules)",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion; licence review before bundling any rules."
+  },
+  {
+   "name": "Trident",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "HYBRID_REQUIRED",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Companion."
+  },
+  {
+   "name": "Move tooling (move-disassembler)",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Candidate for a Move bytecode module after ZPORT-006."
+  },
+  {
+   "name": "Cosmos SDK tooling",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "REIMPLEMENT_SUBSET",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Defer."
+  },
+  {
+   "name": "rust-bitcoin",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Bitcoin tx/script decoder module."
+  },
+  {
+   "name": "Capstone",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Use as a fourth disassembly oracle and as the ARM64 disassembler for the native inspector."
+  },
+  {
+   "name": "Rizin",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Alternative to radare2."
+  },
+  {
+   "name": "YARA",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Wallet-drainer / malware rule scanning over APKs and files."
+  },
+  {
+   "name": "LLVM tools",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "low",
+   "next": "Prefer libzelf + Capstone."
+  },
+  {
+   "name": "libFuzzer (NDK)",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "DEPENDENCIES_RESOLVED",
+   "value": "high",
+   "next": "ZPORT-005."
+  },
+  {
+   "name": "evmole",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_READY",
+   "stage": "SOURCE_VERIFIED",
+   "value": "high",
+   "next": "Use as an independent selector oracle beyond solc artifacts (covers non-solc dispatchers)."
+  },
+  {
+   "name": "heimdall-rs",
+   "inclusion": "ADDITIONAL-CANDIDATE",
+   "status": "NATIVE_ADAPTATION",
+   "stage": "SOURCE_VERIFIED",
+   "value": "medium",
+   "next": "Evaluate after ZPORT-006."
+  }
+ ]
+}

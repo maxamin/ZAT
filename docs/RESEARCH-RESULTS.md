@@ -1,0 +1,68 @@
+# Research results (2026-11-14)
+
+Only runs that actually happened are listed. Raw data: `reports/zport/`, `experiments/ZPORT-00*/`.
+
+## Device runs
+| Device | What ran | Result |
+|---|---|---|
+| x86_64 emulator `medium_phone`, API 36 | `scripts/device-validate.sh emulator-5554 emu-x86_64 [--workbench-only]` | native suites + EVM Toolkit PASS (07:51); Workbench Solidity PASS after two fixes (11:46) |
+| Samsung SM-A235F | nothing | not run (needs owner device gate + opt-in) |
+
+## ZPORT-001 / 002 — libzevm (cast subset) — PASS on host and emulator
+Device binary sha256 = host sha256 (`reports/zport/device-binaries-emu-x86_64.txt`).
+| Suite | Host (ASan+UBSan) | Emulator x86_64 CLI |
+|---|---|---|
+| Keccak vs pycryptodome | 303/303 | 303/303 |
+| ABI valid vs eth_abi 5.2.0 | 216/216 | 216/216 |
+| ABI malformed accept/reject vs eth_abi strict | 309/309 | 309/309 |
+| vs cast 1.9.0 calldata-decode | 204 agree, 0 semantic diffs, 12 cast failures (zero-arg calls) | same |
+| Disassembly vs cast (29,394 insns, 73 rows) | 0 unexplained; 31 alias, 139 proposed-opcode, 37 truncated-PUSH render | same |
+| Selectors vs solc (12 contracts) | P=R=1.0 (120/120), metadata solc 12/12 | same |
+In-APK self-test (EVM Toolkit release APK): **840/840 PASS** (`reports/zport/selftest-emu-x86_64.json`).
+Cold start (`am start -W`, 3 runs): 3463 / 3141 / 2784 ms → **misses** the 1500 ms budget on this loaded emulator
+(host had ~1.5 GB free RAM); must be re-measured on the phone. APK 344 KB, no permissions.
+
+## ZPORT-003 — offline Solidity compile
+- Host: soljson 0.8.19/0.8.28 output is **byte-identical** to native solc for all 5 runtime artifacts (incl. metadata).
+- Emulator: **FAILED** — compiler never initialised. Root cause (reproduced in headless Chromium): Chromium forbids
+  synchronous WASM compilation *and* instantiation of > 8 MB modules on the main thread; soljson's old Emscripten
+  build needs a synchronous instance. Fix implemented, verified in headless Chromium (ready + compile 619 ms, same
+  10 findings as host): soljson runs in a Web Worker (`engines/solidity/webview/worker.js`); the WebView serves APK
+  assets from `https://appassets.androidplatform.net/solc/` via `shouldInterceptRequest` (all else 404).
+  Workbench rebuilt with the fix (release APK 6,884,719 B, contains `assets/solc/worker.js`).
+- Emulator re-run 11:30: FAILED again, app process gone. Re-run 11:36 with crash capture found the cause:
+  `SecurityException: application missing INTERNET permission` from `WebSettings.setBlockNetworkLoads(false)`.
+  Fix: keep `blockNetworkLoads=true` (assets still served via `shouldInterceptRequest`).
+- **Emulator run 11:46 (fresh boot, x86_64 API 36): PASS** (`reports/zport/solidity-emu-x86_64.json`,
+  gate `harnesses/zport/check_solidity.py`). soljson 0.8.28 loaded in a Web Worker in **8.27 s**; VulnerableVault
+  compiled + AST rules in **5.82 s + 50 ms**; 0 compiler errors; runtime 1,156 B, 9 functions; exactly the 8 expected
+  AST rules (10 findings, identical to the host run) + 3 libzevm bytecode observations; app-process PSS peak 69 MB
+  (the WebView renderer runs in a separate process and is not included). Cold start 6.5 s.
+  Budget (load + compile ≤ 15 s): **met** (14.1 s) on the emulator. Phone not measured.
+
+## ZPORT-004 — AST rule subset vs Slither 0.11.6 (host)
+Tuning set (4 contracts): 20/20, P=R=1.0. Rules frozen (sha256 in `experiments/ZPORT-004/FROZEN-RULES.sha256`).
+Held-out (2 contracts written after freeze): P=1.0, R=12/14. Misses: delegatecall controlled via `msg.data` in
+fallback; selfdestruct via internal call (interprocedural). Device: same 10 findings on the emulator as on the host (11:46 run).
+
+## ZPORT-005 — libFuzzer
+Host 180 s ASan+UBSan: 262,176 execs, 0 crashes. Emulator 120 s: **604,454 execs (4,995/s), 5,487 new units, peak RSS 31 MB, 0 crashes**.
+
+## ZPORT-006 — Rust engine (evmole 0.9.4)
+Cross-compiled with rustup 1.95 + NDK linker (arm64 543 KB). Host and emulator: selectors P=R=1.0 (120/120),
+argument types exact 114/120.
+
+## ZPORT-007 / 008
+Host vs emulator outputs identical on every suite above. Performance budget partially measured (cold start, APK
+size); Workbench memory/compile timing and phone battery/thermal not yet measured.
+
+## Pipeline (`reports/pipeline-status.json`)
+foundry-cast-subset-0.1.0: **RELEASE_VALIDATED** (emulator only) → `releases/evm-toolkit-0.1.0/` (APK sha256
+3219008458a7ccdce69dd4ce1f807e7c4369e1ccf590c3bfe13f458536b535fc). solc-soljson-0.8.28 and slither-ast-subset-0.2.0:
+FAILED@ANDROID_TESTED (last passed: HOST_TESTED) until the Workbench device re-run succeeds.
+
+## Next actions
+1. When the emulator slot arrives: `scripts/device-validate.sh <serial> emu-x86_64 --workbench-only`
+   (coordinate with android-native-research-forge-98), then `python3 -I scripts/pipeline.py`.
+2. (done) ANDROID_TESTED for the Workbench ports now runs harnesses/zport/check_solidity.py.
+3. Phone (SM-A235F) run via the owner's device gate.

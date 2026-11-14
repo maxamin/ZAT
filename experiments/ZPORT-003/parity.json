@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "solc": "0.8.28",
+   "contract": "Router",
+   "kind": "runtime",
+   "exact": true,
+   "code_equal_without_metadata": true,
+   "metadata_solc": [
+    "0.8.28",
+    "0.8.28"
+   ],
+   "ipfs_differs": false,
+   "selectors_equal": true
+  },
+  {
+   "solc": "0.8.28",
+   "contract": "Token",
+   "kind": "runtime",
+   "exact": true,
+   "code_equal_without_metadata": true,
+   "metadata_solc": [
+    "0.8.28",
+    "0.8.28"
+   ],
+   "ipfs_differs": false,
+   "selectors_equal": true
+  },
+  {
+   "solc": "0.8.28",
+   "contract": "VulnerableVault",
+   "kind": "runtime",
+   "exact": true,
+   "code_equal_without_metadata": true,
+   "metadata_solc": [
+    "0.8.28",
+    "0.8.28"
+   ],
+   "ipfs_differs": false,
+   "selectors_equal": true
+  },
+  {
+   "solc": "0.8.19",
+   "contract": "Token",
+   "kind": "runtime",
+   "exact": true,
+   "code_equal_without_metadata": true,
+   "metadata_solc": [
+    "0.8.19",
+    "0.8.19"
+   ],
+   "ipfs_differs": false,
+   "selectors_equal": true
+  },
+  {
+   "solc": "0.8.19",
+   "contract": "VulnerableVault",
+   "kind": "runtime",
+   "exact": true,
+   "code_equal_without_metadata": true,
+   "metadata_solc": [
+    "0.8.19",
+    "0.8.19"
+   ],
+   "ipfs_differs": false,
+   "selectors_equal": true
+  }
+ ],
+ "timing_0.8.28": {
+  "load_ms": 1306.142072,
+  "compile_ms": 3734.506769,
+  "rss_mb": 188.5546875,
+  "version": "0.8.28+commit.7893614a.Emscripten.clang"
+ },
+ "timing_0.8.19": {
+  "load_ms": 1284.575492,
+  "compile_ms": 2559.312945,
+  "rss_mb": 175.40234375,
+  "version": "0.8.19+commit.7dd6d404.Emscripten.clang"
+ }
+}

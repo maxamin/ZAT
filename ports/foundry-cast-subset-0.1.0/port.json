@@ -1,0 +1,21 @@
+{
+  "port": "foundry-cast-subset",
+  "version": "0.1.0",
+  "upstream": {"tool": "Foundry (cast)", "repo": "https://github.com/foundry-rs/foundry", "reference_version": "v1.9.0",
+               "reference_artifact_sha256": "8d17599b42e3139f1a9c171be3798c4ed8e743ae17b84cc3435e57bf2a51ae99",
+               "license": "MIT OR Apache-2.0", "ziion_inclusion": "VERIFIED-IN-ZIION"},
+  "kind": "REIMPLEMENT_SUBSET (clean-room C; no Foundry code copied)",
+  "engine": "engines/evm/libzevm",
+  "features": ["calldata-decode", "abi params decode", "sig/selector/topic", "keccak", "disassemble", "selector extraction", "CBOR metadata", "EIP-1167/7702 detection"],
+  "omitted": ["RPC/chain access", "transaction signing/sending", "ABI encoding", "EOF", "fixed/ufixed", "Vyper dispatchers"],
+  "stages": {
+    "SOURCE_VERIFIED": ["test -f engines/evm/libzevm/include/zevm.h"],
+    "LICENSE_CHECKED": ["test -f LICENSE", "grep -q 'clean-room' ports/foundry-cast-subset-0.1.0/port.json"],
+    "DEPENDENCIES_RESOLVED": ["test -d $HOME/Android/Sdk/ndk/27.3.13750724"],
+    "CROSS_COMPILED": ["make -s -C engines/evm/libzevm android jni", "file engines/evm/libzevm/build/arm64-v8a/zevm | grep -q aarch64"],
+    "HOST_TESTED": ["make -s -C engines/evm/libzevm host asan", "python3 -I harnesses/zport/check_gates.py reports/zport/results-host-asan.json"],
+    "ANDROID_TESTED": ["python3 -I harnesses/zport/check_gates.py reports/zport/results-emu-x86_64.json"],
+    "APK_INTEGRATED": ["test -f android/standalone/evm-toolkit/build/outputs/apk/release/evm-toolkit-release.apk"],
+    "RELEASE_VALIDATED": ["test -f releases/evm-toolkit-0.1.0/SHA256SUMS", "python3 -I harnesses/zport/check_selftest.py reports/zport/selftest-emu-x86_64.json"]
+  }
+}

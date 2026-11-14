@@ -1,0 +1,12 @@
+LICENSE DECISION RECORD — NO LICENCE GRANTED YET
+================================================
+The owner has not chosen a licence for original code in this repository (same status as the sibling
+WonderProjects repositories). Until then, all rights reserved by the owner.
+
+Third-party components keep their own licences and notices:
+- third_party/evmole-0.9.4 ........ MIT (third_party/evmole-0.9.4/LICENSE)
+- soljson 0.8.28 (fetched, not committed; bundled into the Workbench APK) ... GPL-3.0 (ethereum/solidity)
+- Rust crates linked into zport-evmole: see engines/evm/evmole-cli/Cargo.lock (MIT/Apache-2.0 per crate metadata)
+Reference tools used only as test oracles on the host (not redistributed): Foundry cast 1.9.0 (MIT/Apache-2.0),
+eth_abi 5.2.0 (MIT), Slither 0.11.6 (AGPL-3.0), solc 0.8.19/0.8.28 (GPL-3.0).
+Before any public release see docs/SECURITY-MODEL.md §Licensing.

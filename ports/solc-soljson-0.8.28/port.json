@@ -1,0 +1,16 @@
+{
+  "port": "solc-soljson",
+  "version": "0.8.28",
+  "upstream": {"tool": "solc (via Remix/solc-select in ZIION)", "repo": "https://github.com/ethereum/solidity",
+               "artifact": "https://binaries.soliditylang.org/wasm/soljson-v0.8.28+commit.7893614a.js",
+               "artifact_sha256": "72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146", "license": "GPL-3.0",
+               "ziion_inclusion": "VERIFIED-IN-ZIION (Remix IDE, Solc-Select); solc itself ADDITIONAL-CANDIDATE"},
+  "kind": "WASM_CANDIDATE (unmodified upstream WASM build in Android WebView)",
+  "stages": {
+    "SOURCE_VERIFIED": ["scripts/fetch-soljson.sh"],
+    "LICENSE_CHECKED": ["grep -q GPL-3.0 docs/SECURITY-MODEL.md"],
+    "HOST_TESTED": ["python3 -I -c \"import json,sys;d=json.load(open('experiments/ZPORT-003/parity.json'));sys.exit(0 if all(c['exact'] for c in d['cases']) else 1)\""],
+    "ANDROID_TESTED": ["python3 -I harnesses/zport/check_solidity.py reports/zport/solidity-emu-x86_64.json"],
+    "APK_INTEGRATED": ["test -f android/workbench/build/outputs/apk/release/workbench-release.apk"]
+  }
+}
