@@ -36,7 +36,7 @@ ASSESS = {
     "cast/anvil/chisel are Rust on revm+alloy; forge additionally needs a native solc binary (svm downloads linux/mac builds only). "
     "Subset of cast (calldata-decode, sig, keccak, disassemble) re-implemented in C (libzevm) and validated against cast 1.9.0 in ZPORT-001/002.",
     "1) install rustup + aarch64-linux-android std and attempt `cargo build -p cast --target aarch64-linux-android` (ZPORT-006); "
-    "2) keep libzevm as the light engine.", "high", "foundry-rs/foundry", 25, stage="HOST_TESTED",
+    "2) keep libzevm as the light engine.", "high", "foundry-rs/foundry", 25, stage="RELEASE_VALIDATED",
     subset_port="engines/evm/libzevm (ZPORT-001, ZPORT-002)"),
 "Ganache-cli": t("TypeScript/Node", "BLOCKED", "-",
     "Truffle Suite (incl. Ganache) was sunset by ConsenSys (announced 2023); anvil supersedes it.",
@@ -133,8 +133,8 @@ ASSESS = {
 "Audit": t("Rust", "NATIVE_READY", "B",
     "cargo-audit's core is the `rustsec` crate: parse Cargo.lock and match against the RustSec advisory DB (a git repo of TOML files). "
     "No compiler needed; DB can be bundled/updated as a snapshot.",
-    "ZPORT-006 candidate: build rustsec for aarch64-linux-android, scan Cargo.lock fixtures offline vs host cargo-audit.", "high",
-    "rustsec/rustsec", 8),
+    "Done as ZPORT-009 (13/13 parity with cargo-audit 0.23.0 on host + emulator). Next: advisory-db update path (user-imported snapshot zip).", "high",
+    "rustsec/rustsec", 4, stage="APK_INTEGRATED", subset_port="engines/rust/zaudit (ZPORT-009)"),
 "Deny": t("Rust", "NATIVE_ADAPTATION", "B",
     "Needs `cargo metadata` output for the graph; license/advisory/ban checks themselves are library code.",
     "Accept host-generated metadata JSON as input; reuse rustsec DB from Audit.", "medium", "EmbarkStudios/cargo-deny"),

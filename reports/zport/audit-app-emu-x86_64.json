@@ -1,0 +1,525 @@
+{
+  "schema": "zport-report\/v1",
+  "generated_at": "2026-11-14T21:37:06.454Z",
+  "tool": {
+    "app": "ZPort Workbench",
+    "app_version": "0.1.0",
+    "module": "rustaudit",
+    "engine": "libzevm",
+    "engine_version": "0.1.0"
+  },
+  "execution": {
+    "mode": "local-native",
+    "abi": "x86_64",
+    "android_api": 36,
+    "device": "Google sdk_gphone64_x86_64",
+    "duration_ms": 2736
+  },
+  "input": {
+    "operation": "rustsec.audit_lockfile",
+    "source": "sample",
+    "size": 348,
+    "sha256": "9d469b1ee282fbd4fef8f7d7d65c42ec73f64193b63b81f01040f6eaec3b9f26",
+    "params": {
+      "advisory_db_snapshot": "4ef2df8e806a65e2f1ecc14f56f51249062b23d6"
+    }
+  },
+  "synthetic_input": true,
+  "result": {
+    "database": {
+      "advisories": 1509
+    },
+    "engine": "zaudit 0.1.0 (rustsec 0.34.0, offline)",
+    "ok": true,
+    "report": {
+      "lockfile": {
+        "dependency-count": 3
+      },
+      "settings": {
+        "ignore": [],
+        "informational_warnings": [
+          "unmaintained",
+          "unsound",
+          "notice"
+        ],
+        "severity": null,
+        "target_arch": [],
+        "target_os": []
+      },
+      "vulnerabilities": {
+        "count": 6,
+        "found": true,
+        "list": [
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2019-15551",
+                "GHSA-mm7v-vpv8-xfc3"
+              ],
+              "categories": [],
+              "collection": "crates",
+              "cvss": "CVSS:3.0\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:H\/I:H\/A:H",
+              "date": "2019-06-06",
+              "description": "Attempting to call `grow` on a spilled SmallVec with a value equal to the current capacity causes it to free the existing data. This performs a double free immediately and may lead to use-after-free on subsequent accesses to the SmallVec contents.\n\nAn attacker that controls the value passed to `grow` may exploit this flaw to obtain memory contents or gain remote code execution.\n\nCredits to [@ehuss](https:\/\/github.com\/ehuss) for discovering, reporting and fixing the bug.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2019-0009",
+              "informational": null,
+              "keywords": [
+                "double free",
+                "use after free",
+                "arbitrary code execution"
+              ],
+              "license": "CC0-1.0",
+              "package": "smallvec",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Double-free and use-after-free in SmallVec::grow()",
+              "url": "https:\/\/github.com\/servo\/rust-smallvec\/issues\/148",
+              "withdrawn": null
+            },
+            "affected": {
+              "arch": [],
+              "functions": {
+                "smallvec::SmallVec::grow": [
+                  "<0.6.10, >=0.6.5"
+                ]
+              },
+              "os": []
+            },
+            "package": {
+              "checksum": null,
+              "name": "smallvec",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.6.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.6.10"
+              ],
+              "unaffected": [
+                "<0.6.5"
+              ]
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2019-15554",
+                "GHSA-69gw-hgj3-45m7"
+              ],
+              "categories": [
+                "code-execution",
+                "memory-corruption"
+              ],
+              "collection": "crates",
+              "cvss": "CVSS:3.0\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:H\/I:H\/A:H",
+              "date": "2019-07-19",
+              "description": "Attempting to call `grow` on a spilled SmallVec with a value less than the current capacity causes corruption of memory allocator data structures.\n\nAn attacker that controls the value passed to `grow` may exploit this flaw to obtain memory contents or gain remote code execution.\n\nCredits to [@ehuss](https:\/\/github.com\/ehuss) for discovering, reporting and fixing the bug.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2019-0012",
+              "informational": null,
+              "keywords": [],
+              "license": "CC0-1.0",
+              "package": "smallvec",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Memory corruption in SmallVec::grow()",
+              "url": "https:\/\/github.com\/servo\/rust-smallvec\/issues\/149",
+              "withdrawn": null
+            },
+            "affected": {
+              "arch": [],
+              "functions": {
+                "smallvec::SmallVec::grow": [
+                  "<0.6.10, >=0.6.3"
+                ]
+              },
+              "os": []
+            },
+            "package": {
+              "checksum": null,
+              "name": "smallvec",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.6.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.6.10"
+              ],
+              "unaffected": [
+                "<0.6.3"
+              ]
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2021-25900",
+                "GHSA-43w2-9j62-hq99"
+              ],
+              "categories": [
+                "memory-corruption"
+              ],
+              "collection": "crates",
+              "cvss": "CVSS:3.1\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:H\/I:H\/A:H",
+              "date": "2021-01-08",
+              "description": "A bug in the `SmallVec::insert_many` method caused it to allocate a buffer that was smaller than needed.  It then wrote past the end of the buffer, causing a buffer overflow and memory corruption on the heap.\n\nThis bug was only triggered if the iterator passed to `insert_many` yielded more items than the lower bound returned from its `size_hint` method.\n \nThe flaw was corrected in smallvec 0.6.14 and 1.6.1, by ensuring that additional space is always reserved for each item inserted.  The fix also simplified the implementation of `insert_many` to use less unsafe code, so it is easier to verify its correctness.\n\nThank you to Yechan Bae ([@Qwaz](https:\/\/github.com\/Qwaz)) and the Rust group at Georgia Tech’s SSLab for finding and reporting this bug.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2021-0003",
+              "informational": null,
+              "keywords": [
+                "buffer-overflow",
+                "heap-overflow",
+                "unsound"
+              ],
+              "license": "CC0-1.0",
+              "package": "smallvec",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Buffer overflow in SmallVec::insert_many",
+              "url": "https:\/\/github.com\/servo\/rust-smallvec\/issues\/252",
+              "withdrawn": null
+            },
+            "affected": {
+              "arch": [],
+              "functions": {
+                "smallvec::SmallVec::insert_many": [
+                  ">=0.6.3, <0.6.14",
+                  ">=1.0.0, <1.6.1"
+                ]
+              },
+              "os": []
+            },
+            "package": {
+              "checksum": null,
+              "name": "smallvec",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.6.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.6.14, <1.0.0",
+                ">=1.6.1"
+              ],
+              "unaffected": [
+                "<0.6.3"
+              ]
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2020-26235",
+                "GHSA-wcg3-cvx6-7396"
+              ],
+              "categories": [
+                "code-execution",
+                "memory-corruption"
+              ],
+              "collection": "crates",
+              "cvss": "CVSS:3.1\/AV:L\/AC:L\/PR:N\/UI:N\/S:U\/C:N\/I:N\/A:H",
+              "date": "2020-11-18",
+              "description": "### Impact\n\nThe affected functions set environment variables without synchronization. On Unix-like operating systems, this can crash in multithreaded programs. Programs may segfault due to dereferencing a dangling pointer if an environment variable is read in a different thread than the affected functions. This may occur without the user's knowledge, notably in the Rust standard library or third-party libraries.\n\nThe affected functions from time 0.2.7 through 0.2.22 are:\n\n- `time::UtcOffset::local_offset_at`\n- `time::UtcOffset::try_local_offset_at`\n- `time::UtcOffset::current_local_offset`\n- `time::UtcOffset::try_current_local_offset`\n- `time::OffsetDateTime::now_local`\n- `time::OffsetDateTime::try_now_local`\n\nThe affected functions in time 0.1 (all versions) are:\n\n- `time::at_utc`\n- `time::at`\n- `time::now`\n- `time::tzset`\n\nNon-Unix targets (including Windows and wasm) are unaffected.\n\n### Patches\n\nPending a proper fix, the internal method that determines the local offset has been modified to always return `None` on the affected operating systems. This has the effect of returning an `Err` on the `try_*` methods and `UTC` on the non-`try_*` methods.\n\nUsers and library authors with time in their dependency tree should perform `cargo update`, which will pull in the updated, unaffected code.\n\nUsers of time 0.1 do not have a patch and should upgrade to an unaffected version: time 0.2.23 or greater or the 0.3 series.\n\n### Workarounds\n\nA possible workaround for crates affected through the transitive dependency in `chrono`, is to avoid using the default `oldtime` feature dependency of the `chrono` crate by disabling its `default-features` and manually specifying the required features instead.\n\n#### Examples:\n\n`Cargo.toml`:  \n\n```toml\nchrono = { version = \"0.4\", default-features = false, features = [\"serde\"] }\n```\n\n```toml\nchrono = { version = \"0.4.22\", default-features = false, features = [\"clock\"] }\n```\n\nCommandline:  \n\n```bash\ncargo add chrono --no-default-features -F clock\n```\n\nSources:  \n - [chronotope\/chrono#602 (comment)](https:\/\/github.com\/chronotope\/chrono\/issues\/602#issuecomment-1242149249)  \n - [vityafx\/serde-aux#21](https:\/\/github.com\/vityafx\/serde-aux\/issues\/21)",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2020-0071",
+              "informational": null,
+              "keywords": [
+                "segfault"
+              ],
+              "license": "CC0-1.0",
+              "package": "time",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Potential segfault in the time crate",
+              "url": "https:\/\/github.com\/time-rs\/time\/issues\/293",
+              "withdrawn": null
+            },
+            "affected": {
+              "arch": [],
+              "functions": {
+                "time::OffsetDateTime::now_local": [
+                  "<0.2.23"
+                ],
+                "time::OffsetDateTime::try_now_local": [
+                  "<0.2.23"
+                ],
+                "time::UtcOffset::current_local_offset": [
+                  "<0.2.23"
+                ],
+                "time::UtcOffset::local_offset_at": [
+                  "<0.2.23"
+                ],
+                "time::UtcOffset::try_current_local_offset": [
+                  "<0.2.23"
+                ],
+                "time::UtcOffset::try_local_offset_at": [
+                  "<0.2.23"
+                ],
+                "time::at": [
+                  "^0.1"
+                ],
+                "time::at_utc": [
+                  "^0.1"
+                ],
+                "time::now": [
+                  "^0.1"
+                ]
+              },
+              "os": [
+                "linux",
+                "redox",
+                "solaris",
+                "android",
+                "ios",
+                "macos",
+                "netbsd",
+                "openbsd",
+                "freebsd"
+              ]
+            },
+            "package": {
+              "checksum": null,
+              "name": "time",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.1.43"
+            },
+            "versions": {
+              "patched": [
+                ">=0.2.23"
+              ],
+              "unaffected": [
+                "=0.2.0",
+                "=0.2.1",
+                "=0.2.2",
+                "=0.2.3",
+                "=0.2.4",
+                "=0.2.5",
+                "=0.2.6"
+              ]
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2021-32715",
+                "GHSA-f3pg-qwvg-p99c"
+              ],
+              "categories": [],
+              "collection": "crates",
+              "cvss": "CVSS:3.1\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:N\/I:L\/A:N",
+              "date": "2021-07-07",
+              "description": "`hyper`'s HTTP header parser accepted, according to RFC 7230, illegal contents inside `Content-Length` headers.\nDue to this, upstream HTTP proxies that ignore the header may still forward them along if it chooses to ignore the error.\n\nTo be vulnerable, `hyper` must be used as an HTTP\/1 server and using an HTTP proxy upstream that ignores the header's contents\nbut still forwards it. Due to all the factors that must line up, an attack exploiting this vulnerability is unlikely.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2021-0078",
+              "informational": null,
+              "keywords": [
+                "parsing",
+                "http"
+              ],
+              "license": "CC0-1.0",
+              "package": "hyper",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Lenient `hyper` header parsing of `Content-Length` could allow request smuggling",
+              "url": "https:\/\/github.com\/hyperium\/hyper\/commit\/1fb719e0b61a4f3d911562a436a2ff05fd7cb759",
+              "withdrawn": null
+            },
+            "affected": null,
+            "package": {
+              "checksum": null,
+              "name": "hyper",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.14.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.14.10"
+              ],
+              "unaffected": []
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2021-32714",
+                "GHSA-5h46-h7hh-c6x9"
+              ],
+              "categories": [],
+              "collection": "crates",
+              "cvss": "CVSS:3.1\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:N\/I:H\/A:H",
+              "date": "2021-07-07",
+              "description": "When decoding chunk sizes that are too large, `hyper`'s code would encounter an integer overflow. Depending on the situation,\nthis could lead to data loss from an incorrect total size, or in rarer cases, a request smuggling attack.\n\nTo be vulnerable, you must be using `hyper` for any HTTP\/1 purpose, including as a client or server, and consumers must send\nrequests or responses that specify a chunk size greater than 18 exabytes. For a possible request smuggling attack to be possible,\nany upstream proxies must accept a chunk size greater than 64 bits.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2021-0079",
+              "informational": null,
+              "keywords": [
+                "http",
+                "parsing",
+                "data loss"
+              ],
+              "license": "CC0-1.0",
+              "package": "hyper",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Integer overflow in `hyper`'s parsing of the `Transfer-Encoding` header leads to data loss",
+              "url": "https:\/\/github.com\/hyperium\/hyper\/commit\/efd9a9821fd2f1ae04b545094de76a435b62e70f",
+              "withdrawn": null
+            },
+            "affected": null,
+            "package": {
+              "checksum": null,
+              "name": "hyper",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.14.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.14.10"
+              ],
+              "unaffected": []
+            }
+          }
+        ]
+      },
+      "warnings": {
+        "unsound": [
+          {
+            "advisory": {
+              "aliases": [
+                "CVE-2018-25023",
+                "GHSA-55m5-whcv-c49c",
+                "GHSA-66p5-j55p-32r9"
+              ],
+              "categories": [],
+              "collection": "crates",
+              "cvss": null,
+              "date": "2018-09-25",
+              "description": "Affected versions of this crate called `mem::uninitialized()` to create values of a user-supplied type `T`.\nThis is unsound e.g. if `T` is a reference type (which must be non-null and thus may not remain uninitialized).\n \nThe flaw was corrected by avoiding the use of `mem::uninitialized()`, using `MaybeUninit` instead.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2018-0018",
+              "informational": "unsound",
+              "keywords": [],
+              "license": "CC0-1.0",
+              "package": "smallvec",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "smallvec creates uninitialized value of any type",
+              "url": "https:\/\/github.com\/servo\/rust-smallvec\/issues\/126",
+              "withdrawn": null
+            },
+            "affected": null,
+            "kind": "unsound",
+            "package": {
+              "checksum": null,
+              "name": "smallvec",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.6.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.6.13"
+              ],
+              "unaffected": []
+            }
+          },
+          {
+            "advisory": {
+              "aliases": [
+                "GHSA-f67m-9j94-qv9j"
+              ],
+              "categories": [],
+              "collection": "crates",
+              "cvss": null,
+              "date": "2022-05-10",
+              "description": "Affected versions of this crate called `mem::uninitialized()` in the HTTP1 parser to create values of type `httparse::Header` (from the `httparse` crate).\nThis is unsound, since `Header` contains references and thus must be non-null.\n \nThe flaw was corrected by avoiding the use of `mem::uninitialized()`, using `MaybeUninit` instead.",
+              "expect-deleted": false,
+              "id": "RUSTSEC-2022-0022",
+              "informational": "unsound",
+              "keywords": [],
+              "license": "CC0-1.0",
+              "package": "hyper",
+              "references": [],
+              "related": [],
+              "source": null,
+              "title": "Parser creates invalid uninitialized value",
+              "url": "https:\/\/github.com\/hyperium\/hyper\/pull\/2545",
+              "withdrawn": null
+            },
+            "affected": null,
+            "kind": "unsound",
+            "package": {
+              "checksum": null,
+              "name": "hyper",
+              "replace": null,
+              "source": "registry+https:\/\/github.com\/rust-lang\/crates.io-index",
+              "version": "0.14.9"
+            },
+            "versions": {
+              "patched": [
+                ">=0.14.12"
+              ],
+              "unaffected": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "findings": [
+    {
+      "rule": "RUSTSEC-2019-0009",
+      "level": "error",
+      "message": "smallvec 0.6.9: Double-free and use-after-free in SmallVec::grow()"
+    },
+    {
+      "rule": "RUSTSEC-2019-0012",
+      "level": "error",
+      "message": "smallvec 0.6.9: Memory corruption in SmallVec::grow()"
+    },
+    {
+      "rule": "RUSTSEC-2021-0003",
+      "level": "error",
+      "message": "smallvec 0.6.9: Buffer overflow in SmallVec::insert_many"
+    },
+    {
+      "rule": "RUSTSEC-2020-0071",
+      "level": "error",
+      "message": "time 0.1.43: Potential segfault in the time crate"
+    },
+    {
+      "rule": "RUSTSEC-2021-0078",
+      "level": "error",
+      "message": "hyper 0.14.9: Lenient `hyper` header parsing of `Content-Length` could allow request smuggling"
+    },
+    {
+      "rule": "RUSTSEC-2021-0079",
+      "level": "error",
+      "message": "hyper 0.14.9: Integer overflow in `hyper`'s parsing of the `Transfer-Encoding` header leads to data loss"
+    },
+    {
+      "rule": "RUSTSEC-2018-0018",
+      "level": "warning",
+      "message": "[unsound] smallvec 0.6.9: smallvec creates uninitialized value of any type"
+    },
+    {
+      "rule": "RUSTSEC-2022-0022",
+      "level": "warning",
+      "message": "[unsound] hyper 0.14.9: Parser creates invalid uninitialized value"
+    }
+  ],
+  "disclaimer": "Research build; not an official ZIION release. Findings are static observations, not proof of exploitability."
+}

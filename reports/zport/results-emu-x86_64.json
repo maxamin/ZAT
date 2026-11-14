@@ -1,19 +1,19 @@
 {
  "label": "emu-x86_64",
- "when": "2026-11-14T07:51:52-0800",
+ "when": "2026-11-14T13:33:43-0800",
  "target": "emulator-5554",
  "suites": {
   "keccak": {
    "cases": 303,
    "pass": 303,
    "fail_ids": [],
-   "seconds": 0.231
+   "seconds": 0.547
   },
   "abi-valid": {
    "cases": 216,
    "pass": 216,
    "fails": [],
-   "seconds": 0.106
+   "seconds": 0.51
   },
   "abi-cast": {
    "cases": 216,
@@ -95,7 +95,7 @@
      "zevm_matches_eth_abi": true
     }
    ],
-   "seconds": 0.125
+   "seconds": 0.179
   },
   "abi-malformed": {
    "cases": 309,
@@ -104,7 +104,7 @@
    "agree": 309,
    "mismatch_count": 0,
    "mismatches": [],
-   "seconds": 0.095
+   "seconds": 0.476
   },
   "disasm": {
    "rows": 73,
@@ -123,7 +123,7 @@
     "SWAPN": "EIP-8024 (proposed)",
     "EXCHANGE": "EIP-8024 (proposed)"
    },
-   "seconds": 0.148
+   "seconds": 0.541
   },
   "selectors": {
    "contracts": 12,
@@ -291,7 +291,7 @@
      "invalid_static_jumps": 0
     }
    ],
-   "seconds": 0.21
+   "seconds": 0.128
   },
   "robustness": {
    "cases": 12,
@@ -357,7 +357,7 @@
      "error": "offset/length exceeds data size (at byte 32)"
     }
    ],
-   "seconds": 0.205
+   "seconds": 0.27
   }
  }
 }

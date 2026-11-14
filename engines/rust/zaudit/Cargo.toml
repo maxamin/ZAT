@@ -1,0 +1,27 @@
+# ZIION port of cargo-audit (ZIION-verified "Audit"): the rustsec 0.34.0 engine — same commit as
+# cargo-audit v0.23.0 — built without its `git` feature (no gix / HTTP), so it works fully offline
+# against a bundled advisory-db snapshot. Exposes a CLI and a C ABI for the Android JNI shim.
+[package]
+name = "zaudit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "zaudit"
+path = "src/main.rs"
+
+[dependencies]
+rustsec = { path = "../../../third_party/rustsec-0.34.0/rustsec", default-features = false }
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "unwind"   # catch_unwind at the C ABI boundary
+opt-level = "s"

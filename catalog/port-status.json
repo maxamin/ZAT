@@ -119,7 +119,7 @@
    "name": "Foundry",
    "inclusion": "VERIFIED-IN-ZIION",
    "status": "NATIVE_ADAPTATION",
-   "stage": "HOST_TESTED",
+   "stage": "RELEASE_VALIDATED",
    "value": "high",
    "next": "1) install rustup + aarch64-linux-android std and attempt `cargo build -p cast --target aarch64-linux-android` (ZPORT-006); 2) keep libzevm as the light engine.",
    "subset_port": "engines/evm/libzevm (ZPORT-001, ZPORT-002)"
@@ -312,9 +312,10 @@
    "name": "Audit",
    "inclusion": "VERIFIED-IN-ZIION",
    "status": "NATIVE_READY",
-   "stage": "SOURCE_VERIFIED",
+   "stage": "APK_INTEGRATED",
    "value": "high",
-   "next": "ZPORT-006 candidate: build rustsec for aarch64-linux-android, scan Cargo.lock fixtures offline vs host cargo-audit."
+   "next": "Done as ZPORT-009 (13/13 parity with cargo-audit 0.23.0 on host + emulator). Next: advisory-db update path (user-imported snapshot zip).",
+   "subset_port": "engines/rust/zaudit (ZPORT-009)"
   },
   {
    "name": "Deny",

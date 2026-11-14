@@ -10,28 +10,28 @@
       "name": "keccak",
       "cases": 303,
       "pass": 303,
-      "ms": 296,
+      "ms": 277,
       "first_failures": []
     },
     {
       "name": "abi-valid",
       "cases": 216,
       "pass": 216,
-      "ms": 44,
+      "ms": 51,
       "first_failures": []
     },
     {
       "name": "abi-malformed",
       "cases": 309,
       "pass": 309,
-      "ms": 41,
+      "ms": 49,
       "first_failures": []
     },
     {
       "name": "selectors",
       "cases": 12,
       "pass": 12,
-      "ms": 9,
+      "ms": 8,
       "first_failures": []
     }
   ]

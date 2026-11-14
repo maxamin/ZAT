@@ -5,7 +5,7 @@ Only runs that actually happened are listed. Raw data: `reports/zport/`, `experi
 ## Device runs
 | Device | What ran | Result |
 |---|---|---|
-| x86_64 emulator `medium_phone`, API 36 | `scripts/device-validate.sh emulator-5554 emu-x86_64 [--workbench-only]` | native suites + EVM Toolkit PASS (07:51); Workbench Solidity PASS after two fixes (11:46) |
+| x86_64 emulator `medium_phone`, API 36 | `scripts/device-validate.sh emulator-5554 emu-x86_64 [--workbench-only]` | native suites + EVM Toolkit PASS (07:51, 13:33); Workbench Solidity PASS after two fixes (11:46, 13:36); zaudit CLI + Rust audit module PASS (13:33) |
 | Samsung SM-A235F | nothing | not run (needs owner device gate + opt-in) |
 
 ## ZPORT-001 / 002 — libzevm (cast subset) — PASS on host and emulator
@@ -46,11 +46,22 @@ Held-out (2 contracts written after freeze): P=1.0, R=12/14. Misses: delegatecal
 fallback; selfdestruct via internal call (interprocedural). Device: same 10 findings on the emulator as on the host (11:46 run).
 
 ## ZPORT-005 — libFuzzer
-Host 180 s ASan+UBSan: 262,176 execs, 0 crashes. Emulator 120 s: **604,454 execs (4,995/s), 5,487 new units, peak RSS 31 MB, 0 crashes**.
+Host 180 s ASan+UBSan: 262,176 execs, 0 crashes. Emulator 120 s: **604,454 execs (4,995/s), 5,487 new units, peak RSS 31 MB, 0 crashes**; repeat at 13:34: 540,357 execs, 0 crashes.
 
 ## ZPORT-006 — Rust engine (evmole 0.9.4)
 Cross-compiled with rustup 1.95 + NDK linker (arm64 543 KB). Host and emulator: selectors P=R=1.0 (120/120),
 argument types exact 114/120.
+
+## ZPORT-009 — cargo-audit (ZIION "Audit") via rustsec — PASS on host and emulator
+Engine rustsec 0.34.0 (commit e3cf3703 = cargo-audit v0.23.0), network feature disabled; advisory-db 4ef2df8e
+(1,509 advisories). Reference: official cargo-audit 0.23.0 binary, `--no-fetch`. 13 lockfiles (9 real Web3 projects:
+Foundry, Anchor, Agave/Solana, reth, near-cli-rs, evmole; 4 synthetic): **13/13 identical** vulnerability and
+unmaintained/unsound/notice warning sets on host and on the x86_64 API 36 emulator CLI (`reports/zport/audit-*.json`);
+malformed lockfile rejected by both. Real-world counts: foundry nightly-2023 56, agave v2.2.0 52, solana v1.14.29 47,
+anchor v0.31.1 47, reth v1.0.0 45, foundry v1.9.0 8. Workbench "Rust audit" module (JNI, bundled DB extracted on first
+use): sample → the same 6 advisories as the reference, 2.7 s including first DB extraction (`audit-app-emu-x86_64.json`).
+Excluded by design: yanked-crate warnings (need the crates.io index). Sizes: zaudit arm64 CLI 1.19 MB, JNI 1.48 MB;
+Workbench APK 6.9 → 11.0 MB (budget 12 MB).
 
 ## ZPORT-007 / 008
 Host vs emulator outputs identical on every suite above. Performance budget partially measured (cold start, APK

@@ -1,6 +1,59 @@
 {
- "when": "2026-11-14T11:47:21-0800",
+ "when": "2026-11-14T13:38:27-0800",
  "ports": {
+  "cargo-audit-rustsec-0.34.0": {
+   "stage": "APK_INTEGRATED",
+   "log": [
+    {
+     "stage": "SOURCE_VERIFIED",
+     "cmd": "test \"$(git -C third_party/rustsec-0.34.0 rev-parse HEAD)\" = e3cf3703ed640854af152d019c976ae78211aa22",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "LICENSE_CHECKED",
+     "cmd": "grep -q 'Apache-2.0 OR MIT' third_party/rustsec-0.34.0/rustsec/Cargo.toml || grep -qi 'apache' third_party/rustsec-0.34.0/rustsec/Cargo.toml",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "LICENSE_CHECKED",
+     "cmd": "grep -q 'Creative Commons Zero' third_party/advisory-db/LICENSE.txt",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "DEPENDENCIES_RESOLVED",
+     "cmd": "test -f engines/rust/zaudit/Cargo.lock",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "CROSS_COMPILED",
+     "cmd": "file engines/rust/zaudit/target/aarch64-linux-android/release/zaudit | grep -q aarch64",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "HOST_TESTED",
+     "cmd": "python3 -I -c \"import json,sys;d=json.load(open('reports/zport/audit-host-x86_64.json'));sys.exit(0 if d['agree']==d['lockfiles'] else 1)\"",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "ANDROID_TESTED",
+     "cmd": "python3 -I -c \"import json,sys;d=json.load(open('reports/zport/audit-emu-x86_64.json'));sys.exit(0 if d['agree']==d['lockfiles'] else 1)\"",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "APK_INTEGRATED",
+     "cmd": "unzip -l android/workbench/build/outputs/apk/release/workbench-release.apk | grep -q libzaudit_jni.so",
+     "rc": 0,
+     "tail": ""
+    }
+   ]
+  },
   "foundry-cast-subset-0.1.0": {
    "stage": "RELEASE_VALIDATED",
    "log": [

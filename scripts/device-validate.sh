@@ -42,6 +42,10 @@ log "fixture suites via device CLI"
 python3 -I harnesses/zport/run_fixtures.py --adb "$S" --remote $R/zevm --label "$L"
 python3 -I harnesses/zport/check_gates.py "$OUT/results-$L.json" | tee "$OUT/gates-$L.txt"
 python3 -I harnesses/zport/compare_evmole.py --adb "$S" --remote $R/zport-evmole --label "$L"
+log "zaudit (cargo-audit engine) vs reference cargo-audit"
+$ADB push engines/rust/zaudit/target/$RT/release/zaudit $R/zaudit >/dev/null && $ADB shell chmod 755 $R/zaudit
+$ADB shell "mkdir -p $R/advisory-db"; $ADB push third_party/advisory-db/crates $R/advisory-db/ >/dev/null
+python3 -I harnesses/zport/compare_audit.py --adb "$S" --remote $R/zaudit --db-remote $R/advisory-db --label "$L" || true
 
 log "libFuzzer 120 s on device"
 $ADB shell "mkdir -p $R/corpus $R/fuzzout"
@@ -91,5 +95,13 @@ $ADB shell cat /sdcard/Android/data/$W/files/solidity-autorun.json > "$OUT/solid
 $ADB logcat -d | grep -E "ZPortSolc|AndroidRuntime|FATAL|research.ziionport|chromium|lowmemorykiller|Killing|ANR in|webview" | tail -200 > "$OUT/solidity-logcat-$L.txt" || true
 $ADB shell dumpsys activity exit-info $W 2>/dev/null | head -40 > "$OUT/solidity-exitinfo-$L.txt" || true
 $ADB exec-out screencap -p > "$OUT/screens/workbench-solidity-$L.png"
+
+# ---- Workbench Rust audit module (ZPORT-009) ----
+$ADB shell am force-stop $W
+$ADB shell rm -f /sdcard/Android/data/$W/files/audit-autorun.json || true
+$ADB shell am start -n $W/.MainActivity --es module rustaudit --ez audit_autorun true >/dev/null
+for i in $(seq 1 60); do sleep 2; $ADB shell "test -f /sdcard/Android/data/$W/files/audit-autorun.json" && break; done
+$ADB shell cat /sdcard/Android/data/$W/files/audit-autorun.json > "$OUT/audit-app-$L.json" || echo "audit autorun produced no report"
+$ADB exec-out screencap -p > "$OUT/screens/workbench-audit-$L.png"
 
 log "done: $OUT/*-$L.*"

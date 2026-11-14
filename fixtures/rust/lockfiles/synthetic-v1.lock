@@ -1,0 +1,8 @@
+# SYNTHETIC: legacy lockfile v1 layout (no version key)
+[[package]]
+name = "smallvec"
+version = "0.6.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[metadata]
+"checksum smallvec 0.6.9 (registry+https://github.com/rust-lang/crates.io-index)" = "0000000000000000000000000000000000000000000000000000000000000000"

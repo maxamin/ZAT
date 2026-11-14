@@ -1,0 +1,13 @@
+# SYNTHETIC: current versions believed advisory-free on 2026-11-14 (ground truth = reference tool)
+version = 4
+
+[[package]]
+name = "serde"
+version = "1.0.228"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "itoa"
+version = "1.0.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+

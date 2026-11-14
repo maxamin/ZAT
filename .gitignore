@@ -11,3 +11,4 @@ experiments/ZPORT-003/out-*.json
 third_party/*/
 releases/**/*.apk
 releases/**/zevm-*
+__pycache__/

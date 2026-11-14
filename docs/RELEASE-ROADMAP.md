@@ -7,7 +7,7 @@ into common engines; each step must move one candidate to a verified decision or
 |---|---|---|---|---|
 | 1 | **EVM Toolkit 0.1** (done on host; device pending) | Foundry cast subset | libzevm, F+B | — |
 | 2 | **Workbench 0.1**: Solidity compile + AST subset + bytecode | Remix/solc-select (soljson), Slither subset | D + F | ZPORT-003/004 host parity ✔ |
-| 3 | Rust engines in-app: evmole JNI (args/mutability), rustsec Cargo.lock audit | evmole (extra), cargo-audit | B (Rust cdylib) | ZPORT-006 device parity |
+| 3 | **Done (ZPORT-009):** rustsec Cargo.lock audit in Workbench. Next: evmole JNI (args/mutability); bump Workbench to 0.2.0 and cut a release | cargo-audit ✔, evmole (extra) | B (Rust staticlib + C JNI shim) | — |
 | 4 | Native Binary Inspector module: ELF/sBPF (Solana programs), rustc-demangle, Capstone ARM64/EVM | Rustfilt, Solana-cli subset, Capstone (extra) | B | reuse android-re-web3-lab ELF engine once its CLI is stable |
 | 5 | WASM contract module: WABT objdump/validate/decompile | WABT | A/B (NDK CMake) | install SDK cmake package |
 | 6 | Geth `evm` as a third EVM oracle + on-device bytecode runner | Geth | A (Go, GOOS=android) | — |

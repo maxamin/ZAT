@@ -1,0 +1,202 @@
+{
+ "label": "host-x86_64",
+ "reference": "cargo-audit 0.23.0 (official x86_64 binary, sha256 b7799353\u2026fb59)",
+ "engine": "zaudit 0.1.0 / rustsec 0.34.0",
+ "advisory_db_commit": "4ef2df8e806a65e2f1ecc14f56f51249062b23d6",
+ "lockfiles": 13,
+ "agree": 13,
+ "wall_seconds": 0.24,
+ "stderr_tail": "s\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/reth-v1.0.0.lock: 19 ms\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/solana-v1.14.29.lock: 14 ms\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/synthetic-clean.lock: 0 ms\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/synthetic-malformed.lock: 0 ms\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/synthetic-v1.lock: 0 ms\n/home/kali/WonderProjects/ziion-android-toolkit/fixtures/rust/lockfiles/synthetic-vulnerable.lock: 1 ms\n",
+ "rows": [
+  {
+   "lockfile": "agave-v2.2.0.lock",
+   "vulns_ref": 52,
+   "vulns_zaudit": 52,
+   "warnings_ref": {
+    "unmaintained": 22,
+    "unsound": 21
+   },
+   "warnings_zaudit": {
+    "unmaintained": 22,
+    "unsound": 21
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "anchor-v0.29.0.lock",
+   "vulns_ref": 29,
+   "vulns_zaudit": 29,
+   "warnings_ref": {
+    "unmaintained": 16,
+    "unsound": 22
+   },
+   "warnings_zaudit": {
+    "unmaintained": 16,
+    "unsound": 22
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "anchor-v0.31.1.lock",
+   "vulns_ref": 47,
+   "vulns_zaudit": 47,
+   "warnings_ref": {
+    "unmaintained": 15,
+    "unsound": 19
+   },
+   "warnings_zaudit": {
+    "unmaintained": 15,
+    "unsound": 19
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "evmole-0.9.4.lock",
+   "vulns_ref": 3,
+   "vulns_zaudit": 3,
+   "warnings_ref": {
+    "unmaintained": 2
+   },
+   "warnings_zaudit": {
+    "unmaintained": 2
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "foundry-v0.2.0-nightly-2023.lock",
+   "vulns_ref": 56,
+   "vulns_zaudit": 56,
+   "warnings_ref": {
+    "unmaintained": 12,
+    "unsound": 19
+   },
+   "warnings_zaudit": {
+    "unmaintained": 12,
+    "unsound": 19
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "foundry-v1.9.0.lock",
+   "vulns_ref": 8,
+   "vulns_zaudit": 8,
+   "warnings_ref": {
+    "unmaintained": 3,
+    "unsound": 11
+   },
+   "warnings_zaudit": {
+    "unmaintained": 3,
+    "unsound": 11
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "near-cli-rs-v0.11.0.lock",
+   "vulns_ref": 30,
+   "vulns_zaudit": 30,
+   "warnings_ref": {
+    "unmaintained": 13,
+    "unsound": 15
+   },
+   "warnings_zaudit": {
+    "unmaintained": 13,
+    "unsound": 15
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "reth-v1.0.0.lock",
+   "vulns_ref": 45,
+   "vulns_zaudit": 45,
+   "warnings_ref": {
+    "notice": 1,
+    "unmaintained": 11,
+    "unsound": 20
+   },
+   "warnings_zaudit": {
+    "notice": 1,
+    "unmaintained": 11,
+    "unsound": 20
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "solana-v1.14.29.lock",
+   "vulns_ref": 47,
+   "vulns_zaudit": 47,
+   "warnings_ref": {
+    "unmaintained": 21,
+    "unsound": 25
+   },
+   "warnings_zaudit": {
+    "unmaintained": 21,
+    "unsound": 25
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "synthetic-clean.lock",
+   "vulns_ref": 0,
+   "vulns_zaudit": 0,
+   "warnings_ref": {},
+   "warnings_zaudit": {},
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "synthetic-malformed.lock",
+   "reference": "rejected",
+   "zaudit": "rejected",
+   "agree": true
+  },
+  {
+   "lockfile": "synthetic-v1.lock",
+   "vulns_ref": 3,
+   "vulns_zaudit": 3,
+   "warnings_ref": {
+    "unsound": 1
+   },
+   "warnings_zaudit": {
+    "unsound": 1
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  },
+  {
+   "lockfile": "synthetic-vulnerable.lock",
+   "vulns_ref": 32,
+   "vulns_zaudit": 32,
+   "warnings_ref": {
+    "unmaintained": 2,
+    "unsound": 6
+   },
+   "warnings_zaudit": {
+    "unmaintained": 2,
+    "unsound": 6
+   },
+   "only_ref": [],
+   "only_zaudit": [],
+   "agree": true
+  }
+ ]
+}
