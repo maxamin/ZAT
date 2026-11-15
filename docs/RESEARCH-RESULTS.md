@@ -1,4 +1,4 @@
-# Research results (2026-11-14)
+# Research results (2026-11-14, updated 2026-11-15)
 
 Only runs that actually happened are listed. Raw data: `reports/zport/`, `experiments/ZPORT-00*/`.
 
@@ -75,12 +75,33 @@ Host vs emulator outputs identical on every suite above. Performance budget part
 size); Workbench memory/compile timing and phone battery/thermal not yet measured.
 
 ## Pipeline (`reports/pipeline-status.json`)
-foundry-cast-subset-0.1.0: **RELEASE_VALIDATED** (emulator only) → `releases/evm-toolkit-0.1.0/` (APK sha256
-3219008458a7ccdce69dd4ce1f807e7c4369e1ccf590c3bfe13f458536b535fc). solc-soljson-0.8.28 and slither-ast-subset-0.2.0:
-FAILED@ANDROID_TESTED (last passed: HOST_TESTED) until the Workbench device re-run succeeds.
+Re-evaluated 2026-11-15 04:16 (`python3 -I scripts/pipeline.py`; only the timestamp changed vs the 2026-11-14 16:38 run):
+foundry-cast-subset-0.1.0 **RELEASE_VALIDATED** (emulator only) → `releases/evm-toolkit-0.1.0/` (APK sha256
+3219008458a7ccdce69dd4ce1f807e7c4369e1ccf590c3bfe13f458536b535fc); solc-soljson-0.8.28, slither-ast-subset-0.2.0 and
+cargo-audit-rustsec-0.34.0 **APK_INTEGRATED** (ANDROID_TESTED passes on the 16:33 Workbench 0.2.0 emulator run; the
+built APK is byte-identical to `releases/workbench-0.2.0/`, sha256 72e2c288…fe80a, so no fresh device run was needed).
+None of the three has RELEASE_VALIDATED checks in its port.json yet, and releasing Workbench waits on the GPL-3.0
+soljson licence decision.
+
+## ZPORT-010 — Native Binary Inspector (Rust ELF engine) — WIP, not at a gate, not committed
+Found uncommitted in the working tree on 2026-11-15: `engines/native/zelf` (Rust crate: `object` 0.37 ELF parsing,
+`rustc-demangle`, Capstone 0.14 disassembly, Android loader rules ported from ANRF elfscan v3.2, Solana sBPF facts;
+CLI `zelf inspect|disasm`), `harnesses/zport/compare_elf.py` (parity vs pyelftools 0.33, ANRF elfscan v3.2 imported
+read-only, NDK llvm-objdump), `fixtures/native/elf/` (37 files: 10 Android ELFs from this repo/NDK, 15 sBPF ELFs incl.
+spl_token_2022-5.0.2 and spl_account_compression-0.3.2, 12 malformed) and `pyelftools==0.33` in `manifests/oracle-venv.lock`.
+Not done: no port.json, no experiments/ZPORT-010 plan or gate thresholds, no Android cross-compile, no device run,
+no APK integration; fixture provenance/licences (NDK libc++_shared, SPL programs, sBPF test ELFs) not recorded.
+Host baseline (2026-11-15, existing host release build, `.venv/bin/python -I -B harnesses/zport/compare_elf.py --zelf
+engines/native/zelf/target/release/zelf --label host-x86_64` → `reports/zport/elf-host-x86_64.json`, untracked):
+| Check | Agree | Known causes |
+|---|---|---|
+| Structure vs pyelftools | 29/37 | 6 malformed files pyelftools rejects (bad section headers) are accepted by zelf (lenient; policy undecided); `random-mutation-5` DT_NEEDED differs; 32-bit ARM libc++ phdr list differs |
+| Android rules vs elfscan, minSdk 21 / 30 | 31/34, 32/34 | `huge-phnum` is malformed for elfscan (F-8) but parsed by zelf; `truncated-header` rejected by zelf vs [] in elfscan; extra `gnu_hash_only_below_23` on `random-mutation-0` (minSdk 21) |
+| Disassembly vs llvm-objdump | 0/444 mnemonics | zelf emits empty mnemonics: `Cargo.toml` sets `capstone` `default-features = false` without `full`, so Capstone builds in diet mode; sBPF rows also lack an objdump reference |
+Next: enable the `full` Capstone feature, fix the F-8 port, decide the malformed-acceptance policy, then write the gate
+(check script + port.json) before any Android work.
 
 ## Next actions
-1. When the emulator slot arrives: `scripts/device-validate.sh <serial> emu-x86_64 --workbench-only`
-   (coordinate with android-native-research-forge-98), then `python3 -I scripts/pipeline.py`.
-2. (done) ANDROID_TESTED for the Workbench ports now runs harnesses/zport/check_solidity.py.
-3. Phone (SM-A235F) run via the owner's device gate.
+1. ZPORT-010: finish the host gate (see above); then cross-compile zelf and run `compare_elf.py --adb` on the emulator.
+2. Phone (SM-A235F) run via the owner's device gate (Workbench + EVM Toolkit; cold start, compile timing, memory, thermal).
+3. Owner decision on shipping GPL-3.0 soljson in Workbench before any Workbench release is published.
