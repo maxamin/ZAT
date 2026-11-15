@@ -12,3 +12,5 @@ third_party/*/
 releases/**/*.apk
 releases/**/zevm-*
 __pycache__/
+engines/native/zelf/fuzz/corpus/
+engines/native/zelf/fuzz/artifacts/

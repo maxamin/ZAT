@@ -1,0 +1,28 @@
+{
+  "port": "zelf-native-inspector",
+  "version": "0.1.0",
+  "upstream": {"tool": "Native Binary Inspector (ZIION: Rustfilt, Radare2/Ghidra/LLVM-tools roles for ELF; Solana-cli program inspection)",
+               "libraries": {"object": "0.37.3 (Apache-2.0 OR MIT)", "capstone": "0.14.0 / capstone-sys 0.18.0 (MIT; bundled Capstone BSD-3 + LLVM licence)",
+                             "rustc-demangle": "0.1.28 (MIT/Apache-2.0)", "serde_json": "1 (MIT OR Apache-2.0)"},
+               "rules_reference": "ANRF experiments/scanner/elfscan.py rules v3.2 (same owner; reused read-only as the oracle)",
+               "ziion_inclusion": "Rustfilt, Radare2: VERIFIED-IN-ZIION; Capstone, LLVM tools: ADDITIONAL-CANDIDATE"},
+  "kind": "NATIVE_READY (Rust engine on unmodified upstream crates; Android rules are a port of ANRF elfscan v3.2)",
+  "engine": "engines/native/zelf",
+  "features": ["ELF32/64 header, program headers, sections, dynamic tags", "exported/imported dynamic symbols with Rust demangling",
+               "checksec-style hardening facts", "Android loader rules (ANRF v3.2 minus floor/tls_mix)",
+               "Solana sBPF program facts", "Capstone disassembly (arm64, arm/thumb, x86, x86-64, eBPF)"],
+  "omitted": ["ANRF 'floor' rule (needs per-API platform stub tables)", "cross-library 'tls_mix' rule", "sBPF-specific opcode decoding (eBPF decoder used)",
+              "DWARF, relocation listing, decompilation"],
+  "pending_stages": {"CROSS_COMPILED": "aarch64/x86_64-linux-android build of zelf (next pass)",
+                     "ANDROID_TESTED": "compare_elf.py --adb on the emulator, then phone via owner gate",
+                     "APK_INTEGRATED": "Workbench module via libzrust_jni"},
+  "stages": {
+    "SOURCE_VERIFIED": ["test -f engines/native/zelf/Cargo.lock", "grep -q 'name = \"capstone-sys\"' engines/native/zelf/Cargo.lock",
+                        "cd fixtures/native/elf && sha256sum -c --quiet MANIFEST.sha256"],
+    "LICENSE_CHECKED": ["grep -q 'license = \"MIT OR Apache-2.0\"' engines/native/zelf/Cargo.toml",
+                        "grep -q 'Fixture provenance' experiments/ZPORT-010/README.md"],
+    "DEPENDENCIES_RESOLVED": ["test -x engines/native/zelf/target/release/zelf"],
+    "HOST_TESTED": ["python3 -I harnesses/zport/check_elf.py reports/zport/elf-host-x86_64.json",
+                    "python3 -I -c \"import json,sys;d=json.load(open('reports/zport/fuzz-zelf-host.json'));sys.exit(0 if d['crashes']==0 and d['seconds']>=300 and d['execs']>0 else 1)\""]
+  }
+}
