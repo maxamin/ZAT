@@ -81,7 +81,7 @@
    "status": "NATIVE_ADAPTATION",
    "stage": "SOURCE_VERIFIED",
    "value": "high",
-   "next": "ZIION Solana Inspector: sBPF ELF + instruction data decoding using the native ELF engine."
+   "next": "ZPORT-010 (WIP, uncommitted): Rust ELF engine engines/native/zelf; host parity not yet at a gate (see docs/RESEARCH-RESULTS.md)."
   },
   {
    "name": "Substrate Front End",
@@ -216,9 +216,10 @@
    "name": "Slither",
    "inclusion": "VERIFIED-IN-ZIION",
    "status": "EMBEDDED_RUNTIME",
-   "stage": "SOURCE_VERIFIED",
+   "stage": "APK_INTEGRATED",
    "value": "high",
-   "next": "ZPORT-004: embed CPython (python.org Android build or Chaquopy), import solc standard-JSON output, run detectors on fixtures/evm/contracts."
+   "next": "Subset done as slither-ast-subset-0.2.0 (ZPORT-004: 10 frozen AST rules in JS over soljson's AST, held-out P=1.0 R=12/14; same findings on host and x86_64 emulator, in Workbench 0.2.0). Full Slither: embed CPython (python.org Android build or Chaquopy) and run its detectors.",
+   "subset_port": "engines/solidity/ast-rules (ZPORT-004)"
   },
   {
    "name": "Solgraph",
@@ -1201,9 +1202,10 @@
    "name": "solc",
    "inclusion": "ADDITIONAL-CANDIDATE",
    "status": "NATIVE_ADAPTATION",
-   "stage": "SOURCE_VERIFIED",
+   "stage": "APK_INTEGRATED",
    "value": "high",
-   "next": "ZPORT-003: compare NDK build of solc vs soljson-in-APK vs companion."
+   "next": "soljson 0.8.28 runs in the Workbench WebView worker (ZPORT-003: byte-identical to native solc on host; emulator PASS, load+compile 14.1 s). Next: phone timing; NDK build of solc only if soljson is too slow. GPL-3.0 licence decision pending with the owner.",
+   "subset_port": "engines/solidity/webview (ZPORT-003, soljson 0.8.28)"
   },
   {
    "name": "Solhint",

@@ -76,8 +76,9 @@ ASSESS = {
 "Slither": t("Python", "EMBEDDED_RUNTIME", "C,E",
     "Pure Python on top of solc's JSON AST (via crytic-compile). If the AST is produced by soljson in-app or imported, Slither's "
     "detectors need only CPython + a few pure-Python deps. AGPL-3.0: APK must ship source offer.",
-    "ZPORT-004: embed CPython (python.org Android build or Chaquopy), import solc standard-JSON output, run detectors on fixtures/evm/contracts.",
-    "high", "crytic/slither", 35),
+    "Subset done as slither-ast-subset-0.2.0 (ZPORT-004: 10 frozen AST rules in JS over soljson's AST, held-out P=1.0 R=12/14; same findings "
+    "on host and x86_64 emulator, in Workbench 0.2.0). Full Slither: embed CPython (python.org Android build or Chaquopy) and run its detectors.",
+    "high", "crytic/slither", 35, stage="APK_INTEGRATED", subset_port="engines/solidity/ast-rules (ZPORT-004)"),
 "Solgraph": t("JavaScript", "EMBEDDED_RUNTIME", "C,F",
     "Small JS tool using a Solidity parser to emit a DOT call graph; ISC license.",
     "Port with the Solidity Inspector's JS engine, or reimplement on the same parser.", "medium", "raineorshine/solgraph"),
@@ -109,7 +110,7 @@ ASSESS = {
     "Cross-compile for android/arm64; list which subcommands work offline.", "low", "0xPolygon/polygon-cli"),
 "Solana-cli": t("Rust", "NATIVE_ADAPTATION", "B,A,F",
     "Agave/solana CLI is an RPC client with offline pieces (keygen, transaction decode). On-device value is program (sBPF ELF) inspection, "
-    "which the native ELF engine can cover.", "ZIION Solana Inspector: sBPF ELF + instruction data decoding using the native ELF engine.",
+    "which the native ELF engine can cover.", "ZPORT-010 (WIP, uncommitted): Rust ELF engine engines/native/zelf; host parity not yet at a gate (see docs/RESEARCH-RESULTS.md).",
     "high", "anza-xyz/agave"),
 "Substrate Front End": t("React web app", "HYBRID_REQUIRED", "E", "Needs a node.", "None.", "low",
     "substrate-developer-hub/substrate-front-end-template"),
@@ -285,7 +286,9 @@ EXTERNAL = {
         "Cross-compile with host-precompiled artifacts as input; compare with ZPORT-005.", "high", "crytic/medusa"),
     "solc": t("C++", "NATIVE_ADAPTATION", "A,D",
         "C++17 + Boost; Z3/CVC5 optional (SMTChecker). Also published as soljson (Emscripten WASM).",
-        "ZPORT-003: compare NDK build of solc vs soljson-in-APK vs companion.", "high", "ethereum/solidity"),
+        "soljson 0.8.28 runs in the Workbench WebView worker (ZPORT-003: byte-identical to native solc on host; emulator PASS, load+compile "
+        "14.1 s). Next: phone timing; NDK build of solc only if soljson is too slow. GPL-3.0 licence decision pending with the owner.",
+        "high", "ethereum/solidity", stage="APK_INTEGRATED", subset_port="engines/solidity/webview (ZPORT-003, soljson 0.8.28)"),
     "Solhint": t("JavaScript", "EMBEDDED_RUNTIME", "C", "JS linter over @solidity-parser/parser.", "Run in the in-APK JS engine with ZPORT-003.", "medium",
         "protofire/solhint"),
     "Surya": t("JavaScript", "EMBEDDED_RUNTIME", "C,F", "JS; call graphs/inheritance/function summaries via solidity-parser.", "Same JS engine path.", "medium",
