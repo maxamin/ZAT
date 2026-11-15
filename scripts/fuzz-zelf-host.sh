@@ -1,6 +1,6 @@
 #!/bin/sh
 # ZPORT-010 bounded host fuzzing of zelf: cargo-fuzz (nightly) with ASan on the Rust code and, via CFLAGS, on the
-# bundled Capstone C sources. Seeds: the 37 ELF fixtures. One process, SECONDS of wall time (default 480 = 8 CPU-min).
+# bundled Capstone C sources, with debug assertions + overflow checks (-a). Seeds: the 37 ELF fixtures. One process, SECONDS of wall time (default 480 = 8 CPU-min).
 # Writes reports/zport/fuzz-zelf-host.json and .log. Usage: scripts/fuzz-zelf-host.sh [SECONDS]
 set -eu
 T="${1:-480}"
@@ -10,11 +10,11 @@ CORPUS="$FZ/corpus/inspect_disasm"; ART="$FZ/artifacts/inspect_disasm"
 mkdir -p "$CORPUS" "$ART"
 find "$ROOT/fixtures/native/elf" -mindepth 2 -type f ! -name SHA256SUMS -exec cp -n {} "$CORPUS/" \;
 cd "$FZ"
-export PATH="$HOME/.cargo/bin:$PATH"
-CFLAGS="-fsanitize=address -fno-omit-frame-pointer" cargo +nightly-2026-11-06 fuzz build -O --jobs 2 inspect_disasm
+export PATH="$HOME/.cargo/bin:$PATH" CARGO_NET_OFFLINE=true
+CFLAGS="-fsanitize=address -fno-omit-frame-pointer" CARGO_BUILD_JOBS=2 cargo +nightly-2026-11-06 fuzz build -O -a inspect_disasm
 LOG="$ROOT/reports/zport/fuzz-zelf-host.log"
 set +e
-cargo +nightly-2026-11-06 fuzz run -O inspect_disasm "$CORPUS" -- -max_total_time="$T" -rss_limit_mb=1536 \
+cargo +nightly-2026-11-06 fuzz run -O -a inspect_disasm "$CORPUS" -- -max_total_time="$T" -rss_limit_mb=1536 \
   -max_len=262144 -timeout=20 -print_final_stats=1 > "$LOG" 2>&1
 RC=$?
 set -e

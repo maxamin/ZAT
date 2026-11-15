@@ -1,0 +1,12 @@
+{
+ "engine": "zelf 0.1.0",
+ "fuzzer": "cargo-fuzz/libFuzzer, ASan (Rust + Capstone C)",
+ "seconds": 480,
+ "exit": 0,
+ "execs": 138251,
+ "new_units": 1434,
+ "peak_rss_mb": 500,
+ "crashes": 0,
+ "artifacts": [],
+ "sanitizer_report": false
+}

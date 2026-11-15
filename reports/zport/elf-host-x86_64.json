@@ -1,0 +1,2012 @@
+{
+ "label": "host-x86_64",
+ "files": 37,
+ "robustness": {
+  "pass": 111,
+  "total": 111,
+  "rows": [
+   {
+    "file": "android/fuzz_zevm-arm64",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libc++_shared-aarch64-linux-android.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libc++_shared-arm-linux-androideabi.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libc++_shared-i686-linux-android.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libc++_shared-x86_64-linux-android.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libzevm_jni-arm64.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/libzrust_jni-arm64.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/zaudit-arm64",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/zevm-arm64",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "android/zevm-x86_64",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/huge-phnum.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/huge-shnum.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/not-elf.bin",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-1.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-2.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-3.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-4.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/random-mutation-5.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/shoff-out-of-range.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/truncated-half.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "malformed/truncated-header.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/bss_section_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/callx_unaligned.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/data_section_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/long_section_name.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/program_headers_overflow.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/relative_call_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/reloc_64_64_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/reloc_64_relative_data_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/reloc_64_relative_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/rodata_section_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/spl_account_compression-0.3.2.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/spl_token_2022-5.0.2.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/strict_header.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/struct_func_pointer_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   },
+   {
+    "file": "solana/syscall_reloc_64_32_sbpfv0.so",
+    "inspect21": {
+     "ok": true,
+     "why": ""
+    },
+    "inspect30": {
+     "ok": true,
+     "why": ""
+    },
+    "disasm": {
+     "ok": true,
+     "why": ""
+    }
+   }
+  ]
+ },
+ "structure": {
+  "wellformed_agree": 25,
+  "wellformed_total": 25,
+  "malformed_agree": 4,
+  "malformed_total": 12,
+  "rows": [
+   {
+    "file": "android/fuzz_zevm-arm64",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libc++_shared-aarch64-linux-android.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libc++_shared-arm-linux-androideabi.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libc++_shared-i686-linux-android.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libc++_shared-x86_64-linux-android.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libzevm_jni-arm64.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/libzrust_jni-arm64.so",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/zaudit-arm64",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/zevm-arm64",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "android/zevm-x86_64",
+    "group": "android",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "malformed/huge-phnum.so",
+    "group": "malformed",
+    "oracle": "accepted",
+    "zelf": "rejected",
+    "oracle_error": null,
+    "zelf_error": "malformed: program header table overruns file (phoff=64 phnum=65535 size=38224)",
+    "agree": false
+   },
+   {
+    "file": "malformed/huge-shnum.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFParseError: expected 4, found 0",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/not-elf.bin",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "rejected",
+    "oracle_error": "ELFError: Magic number does not match",
+    "zelf_error": "not an ELF file",
+    "agree": true
+   },
+   {
+    "file": "malformed/random-mutation-0.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFError: Expected section size to be a multiple of entry size in section '.dynsym'",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/random-mutation-1.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFParseError: Reading section 0 at offset 987842514768 past EOF 38224",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/random-mutation-2.so",
+    "group": "malformed",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "malformed/random-mutation-3.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFParseError: Reading section 112 at offset 43856 past EOF 38224",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/random-mutation-4.so",
+    "group": "malformed",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "malformed/random-mutation-5.so",
+    "group": "malformed",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": false,
+    "failed": [
+     "needed"
+    ]
+   },
+   {
+    "file": "malformed/shoff-out-of-range.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFParseError: Reading section 0 at offset 152896 past EOF 38224",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/truncated-half.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "accepted",
+    "oracle_error": "ELFParseError: Reading section 0 at offset 36688 past EOF 19112",
+    "zelf_error": null,
+    "agree": false
+   },
+   {
+    "file": "malformed/truncated-header.so",
+    "group": "malformed",
+    "oracle": "rejected",
+    "zelf": "rejected",
+    "oracle_error": "ELFParseError: expected 8, found 0",
+    "zelf_error": "ELF header: Invalid ELF header size or alignment",
+    "agree": true
+   },
+   {
+    "file": "solana/bss_section_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/callx_unaligned.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/data_section_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/long_section_name.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/program_headers_overflow.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/relative_call_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/reloc_64_64_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/reloc_64_relative_data_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/reloc_64_relative_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/rodata_section_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/spl_account_compression-0.3.2.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/spl_token_2022-5.0.2.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/strict_header.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/struct_func_pointer_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   },
+   {
+    "file": "solana/syscall_reloc_64_32_sbpfv0.so",
+    "group": "solana",
+    "oracle": "accepted",
+    "zelf": "accepted",
+    "agree": true,
+    "failed": []
+   }
+  ]
+ },
+ "rules": {
+  "minSdk21": {
+   "agree": 33,
+   "total": 34,
+   "rows": [
+    {
+     "file": "android/fuzz_zevm-arm64",
+     "anrf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/libc++_shared-aarch64-linux-android.so",
+     "anrf": [],
+     "zelf": [],
+     "agree": true
+    },
+    {
+     "file": "android/libc++_shared-x86_64-linux-android.so",
+     "anrf": [],
+     "zelf": [],
+     "agree": true
+    },
+    {
+     "file": "android/libzevm_jni-arm64.so",
+     "anrf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/libzrust_jni-arm64.so",
+     "anrf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zaudit-arm64",
+     "anrf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zevm-arm64",
+     "anrf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zevm-x86_64",
+     "anrf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "gnu_hash_only_below_23"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/huge-phnum.so",
+     "anrf": "malformed",
+     "anrf_reason": [
+      "lib/arm64-v8a/huge-phnum.so: malformed: phdr table overruns file (phoff=64 phnum=65535 size=38224)"
+     ],
+     "zelf": "malformed: program header table overruns file (phoff=64 phnum=65535 size=38224)",
+     "agree": true
+    },
+    {
+     "file": "malformed/huge-shnum.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-0.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "agree": false
+    },
+    {
+     "file": "malformed/random-mutation-1.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-2.so",
+     "anrf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-3.so",
+     "anrf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-4.so",
+     "anrf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "gnu_hash_only_below_23",
+      "library_without_soname",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-5.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/shoff-out-of-range.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/truncated-half.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/truncated-header.so",
+     "anrf": "malformed",
+     "anrf_reason": [
+      "not an ELF for elfscan (shorter than the 64-byte ELF64 header)"
+     ],
+     "zelf": "ELF header: Invalid ELF header size or alignment",
+     "agree": true
+    },
+    {
+     "file": "solana/bss_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/callx_unaligned.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/data_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/long_section_name.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/program_headers_overflow.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/relative_call_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_64_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_relative_data_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_relative_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/rodata_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/spl_account_compression-0.3.2.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/spl_token_2022-5.0.2.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/strict_header.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/struct_func_pointer_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/syscall_reloc_64_32_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    }
+   ]
+  },
+  "minSdk30": {
+   "agree": 34,
+   "total": 34,
+   "rows": [
+    {
+     "file": "android/fuzz_zevm-arm64",
+     "anrf": [
+      "executable_in_lib",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/libc++_shared-aarch64-linux-android.so",
+     "anrf": [],
+     "zelf": [],
+     "agree": true
+    },
+    {
+     "file": "android/libc++_shared-x86_64-linux-android.so",
+     "anrf": [],
+     "zelf": [],
+     "agree": true
+    },
+    {
+     "file": "android/libzevm_jni-arm64.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/libzrust_jni-arm64.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zaudit-arm64",
+     "anrf": [
+      "executable_in_lib",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "executable_in_lib",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zevm-arm64",
+     "anrf": [
+      "executable_in_lib"
+     ],
+     "zelf": [
+      "executable_in_lib"
+     ],
+     "agree": true
+    },
+    {
+     "file": "android/zevm-x86_64",
+     "anrf": [
+      "executable_in_lib"
+     ],
+     "zelf": [
+      "executable_in_lib"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/huge-phnum.so",
+     "anrf": "malformed",
+     "anrf_reason": [
+      "lib/arm64-v8a/huge-phnum.so: malformed: phdr table overruns file (phoff=64 phnum=65535 size=38224)"
+     ],
+     "zelf": "malformed: program header table overruns file (phoff=64 phnum=65535 size=38224)",
+     "agree": true
+    },
+    {
+     "file": "malformed/huge-shnum.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-0.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-1.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-2.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-3.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-4.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/random-mutation-5.so",
+     "anrf": [
+      "library_without_soname"
+     ],
+     "zelf": [
+      "library_without_soname"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/shoff-out-of-range.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/truncated-half.so",
+     "anrf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "missing_section_headers"
+     ],
+     "agree": true
+    },
+    {
+     "file": "malformed/truncated-header.so",
+     "anrf": "malformed",
+     "anrf_reason": [
+      "not an ELF for elfscan (shorter than the 64-byte ELF64 header)"
+     ],
+     "zelf": "ELF header: Invalid ELF header size or alignment",
+     "agree": true
+    },
+    {
+     "file": "solana/bss_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/callx_unaligned.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/data_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/long_section_name.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/program_headers_overflow.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/relative_call_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_64_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_relative_data_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/reloc_64_relative_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/rodata_section_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/spl_account_compression-0.3.2.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/spl_token_2022-5.0.2.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/strict_header.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/struct_func_pointer_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    },
+    {
+     "file": "solana/syscall_reloc_64_32_sbpfv0.so",
+     "anrf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "zelf": [
+      "library_without_soname",
+      "load_align_below_16k",
+      "textrel"
+     ],
+     "agree": true
+    }
+   ]
+  }
+ },
+ "disasm": {
+  "instructions": 301,
+  "mnemonic_match": 301,
+  "bpf_instructions": 139,
+  "bpf_addr_match": 139,
+  "rows": [
+   {
+    "file": "android/fuzz_zevm-arm64",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/libc++_shared-aarch64-linux-android.so",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/libc++_shared-arm-linux-androideabi.so",
+    "machine": "arm",
+    "instructions": 13,
+    "addr_match": 13,
+    "reference_instructions": 13,
+    "mnemonic_match": 13,
+    "diffs": []
+   },
+   {
+    "file": "android/libc++_shared-i686-linux-android.so",
+    "machine": "x86",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/libc++_shared-x86_64-linux-android.so",
+    "machine": "x86_64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/libzevm_jni-arm64.so",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/libzrust_jni-arm64.so",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/zaudit-arm64",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/zevm-arm64",
+    "machine": "aarch64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "android/zevm-x86_64",
+    "machine": "x86_64",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": 32,
+    "diffs": []
+   },
+   {
+    "file": "solana/bss_section_sbpfv0.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 5,
+    "addr_match": 5,
+    "reference_instructions": 5,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/callx_unaligned.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 3,
+    "addr_match": 3,
+    "reference_instructions": 3,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/data_section_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 5,
+    "addr_match": 5,
+    "reference_instructions": 5,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/long_section_name.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/program_headers_overflow.so",
+    "zelf_error": "address 0xfffffffffffffff0 not mapped by a valid PT_LOAD segment or section"
+   },
+   {
+    "file": "solana/relative_call_sbpfv0.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 12,
+    "addr_match": 12,
+    "reference_instructions": 12,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/reloc_64_64_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 2,
+    "addr_match": 2,
+    "reference_instructions": 2,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/reloc_64_relative_data_sbpfv0.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 3,
+    "addr_match": 3,
+    "reference_instructions": 3,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/reloc_64_relative_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 2,
+    "addr_match": 2,
+    "reference_instructions": 2,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/rodata_section_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 3,
+    "addr_match": 3,
+    "reference_instructions": 3,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/spl_account_compression-0.3.2.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/spl_token_2022-5.0.2.so",
+    "machine": "bpf (Solana sBPF legacy machine)",
+    "instructions": 32,
+    "addr_match": 32,
+    "reference_instructions": 32,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/strict_header.so",
+    "machine": "sbpf",
+    "instructions": 1,
+    "addr_match": 1,
+    "reference_instructions": 1,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/struct_func_pointer_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 2,
+    "addr_match": 2,
+    "reference_instructions": 2,
+    "mnemonic_match": null,
+    "addr_diff": []
+   },
+   {
+    "file": "solana/syscall_reloc_64_32_sbpfv0.so",
+    "machine": "sbpf",
+    "instructions": 5,
+    "addr_match": 5,
+    "reference_instructions": 5,
+    "mnemonic_match": null,
+    "addr_diff": []
+   }
+  ]
+ },
+ "malformed": [
+  {
+   "file": "huge-phnum.so",
+   "zelf": "rejected",
+   "error": "malformed: program header table overruns file (phoff=64 phnum=65535 size=38224)"
+  },
+  {
+   "file": "huge-shnum.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "not-elf.bin",
+   "zelf": "rejected",
+   "error": "not an ELF file"
+  },
+  {
+   "file": "random-mutation-0.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "random-mutation-1.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "random-mutation-2.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "random-mutation-3.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "random-mutation-4.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "random-mutation-5.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "shoff-out-of-range.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "truncated-half.so",
+   "zelf": "parsed",
+   "error": null
+  },
+  {
+   "file": "truncated-header.so",
+   "zelf": "rejected",
+   "error": "ELF header: Invalid ELF header size or alignment"
+  }
+ ],
+ "zelf_sha256": "0df29b50485acb769669dc798733bda14d32924f31ac666e75af804c4b6abee0"
+}
