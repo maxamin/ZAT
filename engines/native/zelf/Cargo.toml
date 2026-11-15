@@ -1,0 +1,28 @@
+# ZPORT-010 Native Binary Inspector engine: ELF (32/64-bit) parsing via the `object` crate (gimli-rs),
+# Rust demangling via `rustc-demangle` (ZIION "Rustfilt"), disassembly via Capstone (arm64/arm/x86/bpf only),
+# Android loader-compatibility rules ported from ANRF elfscan v3.2, Solana sBPF program facts.
+[package]
+name = "zelf"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[[bin]]
+name = "zelf"
+path = "src/main.rs"
+
+[dependencies]
+object = { version = "0.37", default-features = false, features = ["read_core", "elf", "std"] }
+rustc-demangle = "0.1"
+capstone = { version = "0.14", default-features = false, features = ["full", "std", "arch_arm64", "arch_arm", "arch_x86", "arch_bpf"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+opt-level = "s"
