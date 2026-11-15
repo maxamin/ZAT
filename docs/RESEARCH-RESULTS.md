@@ -75,33 +75,39 @@ Host vs emulator outputs identical on every suite above. Performance budget part
 size); Workbench memory/compile timing and phone battery/thermal not yet measured.
 
 ## Pipeline (`reports/pipeline-status.json`)
-Re-evaluated 2026-11-15 04:16 (`python3 -I scripts/pipeline.py`; only the timestamp changed vs the 2026-11-14 16:38 run):
+Re-evaluated 2026-11-15 (`python3 -I scripts/pipeline.py`; the existing ports are unchanged from the 2026-11-14 16:38 run):
 foundry-cast-subset-0.1.0 **RELEASE_VALIDATED** (emulator only) → `releases/evm-toolkit-0.1.0/` (APK sha256
 3219008458a7ccdce69dd4ce1f807e7c4369e1ccf590c3bfe13f458536b535fc); solc-soljson-0.8.28, slither-ast-subset-0.2.0 and
 cargo-audit-rustsec-0.34.0 **APK_INTEGRATED** (ANDROID_TESTED passes on the 16:33 Workbench 0.2.0 emulator run; the
 built APK is byte-identical to `releases/workbench-0.2.0/`, sha256 72e2c288…fe80a, so no fresh device run was needed).
-None of the three has RELEASE_VALIDATED checks in its port.json yet, and releasing Workbench waits on the GPL-3.0
+zelf-native-inspector-0.1.0 **HOST_TESTED** (added 2026-11-15; its port.json does not declare CROSS_COMPILED yet, so the pipeline skips that stage, which is pending). None of the three Workbench ports has RELEASE_VALIDATED checks in its port.json yet, and releasing Workbench waits on the GPL-3.0
 soljson licence decision.
 
-## ZPORT-010 — Native Binary Inspector (Rust ELF engine) — WIP, not at a gate, not committed
-Found uncommitted in the working tree on 2026-11-15: `engines/native/zelf` (Rust crate: `object` 0.37 ELF parsing,
-`rustc-demangle`, Capstone 0.14 disassembly, Android loader rules ported from ANRF elfscan v3.2, Solana sBPF facts;
-CLI `zelf inspect|disasm`), `harnesses/zport/compare_elf.py` (parity vs pyelftools 0.33, ANRF elfscan v3.2 imported
-read-only, NDK llvm-objdump), `fixtures/native/elf/` (37 files: 10 Android ELFs from this repo/NDK, 15 sBPF ELFs incl.
-spl_token_2022-5.0.2 and spl_account_compression-0.3.2, 12 malformed) and `pyelftools==0.33` in `manifests/oracle-venv.lock`.
-Not done: no port.json, no experiments/ZPORT-010 plan or gate thresholds, no Android cross-compile, no device run,
-no APK integration; fixture provenance/licences (NDK libc++_shared, SPL programs, sBPF test ELFs) not recorded.
-Host baseline (2026-11-15, existing host release build, `.venv/bin/python -I -B harnesses/zport/compare_elf.py --zelf
-engines/native/zelf/target/release/zelf --label host-x86_64` → `reports/zport/elf-host-x86_64.json`, untracked):
-| Check | Agree | Known causes |
-|---|---|---|
-| Structure vs pyelftools | 29/37 | 6 malformed files pyelftools rejects (bad section headers) are accepted by zelf (lenient; policy undecided); `random-mutation-5` DT_NEEDED differs; 32-bit ARM libc++ phdr list differs |
-| Android rules vs elfscan, minSdk 21 / 30 | 31/34, 32/34 | `huge-phnum` is malformed for elfscan (F-8) but parsed by zelf; `truncated-header` rejected by zelf vs [] in elfscan; extra `gnu_hash_only_below_23` on `random-mutation-0` (minSdk 21) |
-| Disassembly vs llvm-objdump | 0/444 mnemonics | zelf emits empty mnemonics: `Cargo.toml` sets `capstone` `default-features = false` without `full`, so Capstone builds in diet mode; sBPF rows also lack an objdump reference |
-Next: enable the `full` Capstone feature, fix the F-8 port, decide the malformed-acceptance policy, then write the gate
-(check script + port.json) before any Android work.
+## ZPORT-010 — Native Binary Inspector (zelf) — HOST gate PASS (host only)
+Rust engine `engines/native/zelf` (object 0.37.3, Capstone 0.14 `full`, rustc-demangle 0.1.28; Android loader rules
+ported from ANRF elfscan v3.2; Solana sBPF facts). Criteria were committed before the gated run
+(`harnesses/zport/check_elf.py`, `ports/zelf-native-inspector-0.1.0/port.json`, `experiments/ZPORT-010/README.md`).
+Fixes made on top of the found WIP before the gated run: Capstone `full` feature (diet mode gave empty mnemonics;
+baseline 0/444), F-8 phdr-overrun check on the raw e_phnum (PN_XNUM), harness p_type enum merge, x86 Intel syntax.
+- Gated run 1: **FAIL** on 2 sBPF disassembly rows (`reports/zport/elf-host-x86_64-run1.json`). Causes were a harness
+  slot-parsing bug, zelf decoding past the end of .text, and unchecked address arithmetic on a wrapping PT_LOAD.
+  All three were fixed, plus gate amendment 1: `program_headers_overflow.so` must give a structured error.
+- Gated run 2 (`reports/zport/elf-host-x86_64.json`, `ELF GATES PASS`), 37 fixtures:
+| Check | Result |
+|---|---|
+| Robustness (inspect ×2 + disasm per file, incl. 12 malformed) | 111/111 clean; malformed: 2 rejected (`huge-phnum`, `truncated-header`) + `not-elf.bin` rejected, 9 parsed with structured output |
+| Structure vs pyelftools 0.33 (well-formed) | 25/25 |
+| Android rules vs elfscan v3.2, minSdk 21 / 30 | 33/34 / 34/34; the miss is the documented `random-mutation-0` divergence (zelf keeps DT_GNU_HASH when `.dynstr` is out of bounds, like the loader) |
+| Disassembly vs llvm-objdump 18 (arm64, arm/thumb, x86, x86-64) | 301/301 mnemonics, all addresses; no aliases needed |
+| sBPF/eBPF instruction boundaries vs llvm-objdump | 139/139 (+ `program_headers_overflow` structured error as required) |
+| Fuzz (cargo-fuzz, ASan on Rust + Capstone C, overflow checks, 480 s) | 138,251 execs in 481 s, 1,434 new units, peak RSS 500 MB, **0 crashes**, no sanitizer report (`reports/zport/fuzz-zelf-host.json`) |
+Explained, not gated: malformed acceptance vs pyelftools 4/12. pyelftools rejects 6 files with bad section headers
+that zelf parses (bionic never reads section headers), zelf rejects `huge-phnum` (F-8), and `random-mutation-5`
+DT_NEEDED differs (an out-of-bounds `.dynamic` section, dropped by zelf and elfscan, streamed by pyelftools).
+Not done (next pass): Android cross-compile, emulator/phone runs, Workbench module. Two SPL fixture binaries have no
+recorded download source. Fixture binaries over ~100 KB are pinned by `fixtures/native/elf/MANIFEST.sha256` but not committed.
 
 ## Next actions
-1. ZPORT-010: finish the host gate (see above); then cross-compile zelf and run `compare_elf.py --adb` on the emulator.
+1. ZPORT-010: cross-compile zelf (aarch64/x86_64-linux-android), add CROSS_COMPILED/ANDROID_TESTED to its port.json, run `compare_elf.py --adb` on the emulator.
 2. Phone (SM-A235F) run via the owner's device gate (Workbench + EVM Toolkit; cold start, compile timing, memory, thermal).
 3. Owner decision on shipping GPL-3.0 soljson in Workbench before any Workbench release is published.

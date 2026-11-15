@@ -1,5 +1,5 @@
 {
- "when": "2026-11-15T04:16:48-0800",
+ "when": "2026-11-15T04:44:47-0800",
  "ports": {
   "cargo-audit-rustsec-0.34.0": {
    "stage": "APK_INTEGRATED",
@@ -190,6 +190,59 @@
     {
      "stage": "APK_INTEGRATED",
      "cmd": "test -f android/workbench/build/outputs/apk/release/workbench-release.apk",
+     "rc": 0,
+     "tail": ""
+    }
+   ]
+  },
+  "zelf-native-inspector-0.1.0": {
+   "stage": "HOST_TESTED",
+   "log": [
+    {
+     "stage": "SOURCE_VERIFIED",
+     "cmd": "test -f engines/native/zelf/Cargo.lock",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "SOURCE_VERIFIED",
+     "cmd": "grep -q 'name = \"capstone-sys\"' engines/native/zelf/Cargo.lock",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "SOURCE_VERIFIED",
+     "cmd": "cd fixtures/native/elf && sha256sum -c --quiet MANIFEST.sha256",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "LICENSE_CHECKED",
+     "cmd": "grep -q 'license = \"MIT OR Apache-2.0\"' engines/native/zelf/Cargo.toml",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "LICENSE_CHECKED",
+     "cmd": "grep -q 'Fixture provenance' experiments/ZPORT-010/README.md",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "DEPENDENCIES_RESOLVED",
+     "cmd": "test -x engines/native/zelf/target/release/zelf",
+     "rc": 0,
+     "tail": ""
+    },
+    {
+     "stage": "HOST_TESTED",
+     "cmd": "python3 -I harnesses/zport/check_elf.py reports/zport/elf-host-x86_64.json",
+     "rc": 0,
+     "tail": "ELF GATES PASS robustness 111/111, structure 25/25, minSdk21 33/34, minSdk30 34/34 (documented divergences: ['malformed/random-mutation-0.so']), mnemonics 301/301, BPF boundaries 139/139\n"
+    },
+    {
+     "stage": "HOST_TESTED",
+     "cmd": "python3 -I -c \"import json,sys;d=json.load(open('reports/zport/fuzz-zelf-host.json'));sys.exit(0 if d['crashes']==0 and d['seconds']>=300 and d['execs']>0 else 1)\"",
      "rc": 0,
      "tail": ""
     }

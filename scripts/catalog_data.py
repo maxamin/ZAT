@@ -110,7 +110,7 @@ ASSESS = {
     "Cross-compile for android/arm64; list which subcommands work offline.", "low", "0xPolygon/polygon-cli"),
 "Solana-cli": t("Rust", "NATIVE_ADAPTATION", "B,A,F",
     "Agave/solana CLI is an RPC client with offline pieces (keygen, transaction decode). On-device value is program (sBPF ELF) inspection, "
-    "which the native ELF engine can cover.", "ZPORT-010 (WIP, uncommitted): Rust ELF engine engines/native/zelf; host parity not yet at a gate (see docs/RESEARCH-RESULTS.md).",
+    "which the native ELF engine can cover.", "ZPORT-010 zelf (host gate passed): sBPF ELF facts + eBPF disassembly. Next: Android build, sBPF-specific opcodes, instruction-data decoding.",
     "high", "anza-xyz/agave"),
 "Substrate Front End": t("React web app", "HYBRID_REQUIRED", "E", "Needs a node.", "None.", "low",
     "substrate-developer-hub/substrate-front-end-template"),
@@ -127,7 +127,8 @@ ASSESS = {
     "None.", "low", "cargo-generate/cargo-generate"),
 "Rustfilt": t("Rust", "NATIVE_READY", "B",
     "Thin wrapper over rustc-demangle (pure Rust, no deps). Useful inside the Native Binary Inspector for Rust/Solana symbols.",
-    "Link rustc-demangle (or port its algorithm) into the native engine for symbol demangling.", "medium", "luser/rustfilt"),
+    "rustc-demangle 0.1.28 is linked into zelf (ZPORT-010, host gate passed). Next: Android cross-compile and Workbench module.", "medium",
+    "luser/rustfilt", stage="HOST_TESTED", subset_port="engines/native/zelf (ZPORT-010)"),
 "Spellcheck": t("Rust", "NATIVE_ADAPTATION", "A", "Needs hunspell/nlprule dictionaries; low value.", "None.", "low", "drahnr/cargo-spellcheck"),
 "Sweep": t("Rust", "BLOCKED", "-", "Cleans cargo target dirs; meaningless without on-device cargo.", "None.", "low", "holmgr/cargo-sweep", stage="BLOCKED"),
 # ---------------- Rust automated tools ----------------
@@ -303,7 +304,9 @@ EXTERNAL = {
     "rust-bitcoin": t("Rust", "NATIVE_READY", "B", "Pure-Rust tx/script/PSBT parsing, no_std-capable.", "Bitcoin tx/script decoder module.", "medium",
         "rust-bitcoin/rust-bitcoin"),
     "Capstone": t("C", "NATIVE_READY", "B", "BSD-3; Android builds supported; includes an EVM architecture module.",
-        "Use as a fourth disassembly oracle and as the ARM64 disassembler for the native inspector.", "high", "capstone-engine/capstone", 4),
+        "Capstone 0.14 (full) is zelf's disassembler (ZPORT-010 host gate: 301/301 mnemonics vs llvm-objdump 18 on arm64/arm/x86/x86-64). "
+        "Next: Android cross-compile; also usable as a fourth EVM disassembly oracle.", "high", "capstone-engine/capstone", 4,
+        stage="HOST_TESTED", subset_port="engines/native/zelf (ZPORT-010)"),
     "Rizin": t("C", "NATIVE_READY", "A,B", "radare2 fork, Meson build, LGPL-3.0.", "Alternative to radare2.", "medium", "rizinorg/rizin"),
     "YARA": t("C", "NATIVE_READY", "B", "BSD-3; small C library; YARA-X is a Rust rewrite.", "Wallet-drainer / malware rule scanning over APKs and files.",
         "high", "VirusTotal/yara", 3),
