@@ -22,6 +22,12 @@ RULE_DIVERGENCES = {
 MNEMONIC_ALIASES = {
     # (zelf/capstone, llvm-objdump): reason — every entry must say why the two spellings denote the same instruction
 }
+# Amendment 1 (2026-11-15, after gated run 1 failed; see experiments/ZPORT-010/README.md): fixtures whose entry the
+# reference loader rejects get a structured disassembly error instead of an instruction comparison.
+DISASM_EXPECTED_ERRORS = {
+    "solana/program_headers_overflow.so": "sbpf 0.9.0 test ELF whose executable PT_LOAD vaddr+filesz wraps the 64-bit "
+        "address space; sbpf rejects it (InvalidProgramHeader) and llvm-objdump 18 prints no instructions",
+}
 WELLFORMED, FIXTURES = 25, 37
 
 def main(path):
@@ -40,7 +46,11 @@ def main(path):
         bad = [r["file"] for r in d["rules"][k]["rows"] if not r["agree"] and r["file"] not in RULE_DIVERGENCES]
         if bad: fails.append(f"G3 rules {k} unexplained: {bad}")
     unexplained, bpf_bad = [], []
+    rows = {r["file"]: r for r in d["disasm"]["rows"]}
+    for f in DISASM_EXPECTED_ERRORS:
+        if f not in rows or not rows[f].get("zelf_error"): unexplained.append((f, "expected a structured disassembly error"))
     for r in d["disasm"]["rows"]:
+        if r["file"] in DISASM_EXPECTED_ERRORS: continue
         if r.get("zelf_error"): unexplained.append((r["file"], r["zelf_error"])); continue
         if r["addr_match"] != r["instructions"]:
             (bpf_bad if r["mnemonic_match"] is None else unexplained).append((r["file"], "addresses", r["addr_match"], r["instructions"]))

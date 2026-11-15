@@ -202,17 +202,19 @@ for f, z, d in zip(FILES, z21, zd):
         if ":" not in s or s.endswith(">:"): continue
         addr_s, rest = s.split(":", 1)
         try:
-            # llvm-objdump numbers BPF instructions by 8-byte slot (decimal), everything else by hex address
-            addr = int(addr_s, 10) * 8 if mach in BPF else int(addr_s, 16)
+            # llvm-objdump numbers BPF instructions by 8-byte slot floor(addr / 8) (decimal; an unaligned .text
+            # such as sbpf's callx_unaligned keeps the floor), everything else by hex address
+            addr = int(addr_s, 10) if mach in BPF else int(addr_s, 16)
         except ValueError:
             continue
         ref[addr] = rest.split()[0].lower() if rest.split() else ""
-    same_addr = sum(1 for i in ins if i["addr"] in ref)
-    row = {"file": name, "machine": d["machine"], "instructions": len(ins), "addr_match": same_addr}
+    key = (lambda i: i["addr"] // 8) if mach in BPF else (lambda i: i["addr"])
+    same_addr = sum(1 for i in ins if key(i) in ref)
+    row = {"file": name, "machine": d["machine"], "instructions": len(ins), "addr_match": same_addr, "reference_instructions": len(ref)}
     if mach in BPF:
         bpf_total += len(ins); bpf_same += same_addr
         row["mnemonic_match"] = None
-        row["addr_diff"] = [hex(i["addr"]) for i in ins if i["addr"] not in ref][:6]
+        row["addr_diff"] = [hex(i["addr"]) for i in ins if key(i) not in ref][:6]
     else:
         pairs = [[hex(i["addr"]), i["mnemonic"].lower(), ref.get(i["addr"])] for i in ins]
         same_mn = sum(1 for p in pairs if p[1] == p[2])

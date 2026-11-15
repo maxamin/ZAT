@@ -359,22 +359,33 @@ pub fn inspect(data: &[u8], min_sdk: u32) -> Value {
 }
 
 fn vaddr_to_offset(f: &Facts, va: u64) -> Option<(usize, usize)> {
+    // Checked arithmetic throughout: a segment or section whose vaddr + size wraps the address space is invalid
+    // (sbpf rejects it as InvalidProgramHeader; bionic as well) and maps nothing.
     for p in f.phdrs.iter().filter(|p| p.0 == elf::PT_LOAD) {
-        if va >= p.3 && va < p.3.saturating_add(p.4) {
+        let Some(end) = p.3.checked_add(p.4) else { continue };
+        if va >= p.3 && va < end {
             let off = p.2.checked_add(va - p.3)?;
-            return Some((off as usize, (p.3 + p.4 - va) as usize));
+            return Some((usize::try_from(off).ok()?, usize::try_from(end - va).ok()?));
         }
     }
     // relocatable objects / BPF programs addressed by section
     for s in f.sections.iter().filter(|s| s.1 == elf::SHT_PROGBITS && s.2 != 0) {
-        if va >= s.2 && va < s.2.saturating_add(s.4) {
-            return Some(((s.3 + (va - s.2)) as usize, (s.2 + s.4 - va) as usize));
+        let Some(end) = s.2.checked_add(s.4) else { continue };
+        if va >= s.2 && va < end {
+            let off = s.3.checked_add(va - s.2)?;
+            return Some((usize::try_from(off).ok()?, usize::try_from(end - va).ok()?));
         }
     }
     None
 }
 
-/// Disassemble `count` instructions at `target` = "entry" | symbol name | "0x<vaddr>".
+/// Bytes left in the PROGBITS section containing `va`, if any: disassembly stops at the end of the code section
+/// instead of running on into whatever else the segment maps.
+fn section_remaining(f: &Facts, va: u64) -> Option<usize> {
+    f.sections.iter().filter(|s| s.1 == elf::SHT_PROGBITS && s.2 != 0)
+        .find_map(|s| s.2.checked_add(s.4).filter(|end| va >= s.2 && va < *end).map(|end| (end - va) as usize))
+}
+
 pub fn disasm(data: &[u8], target: &str, count: usize) -> Value {
     use capstone::prelude::*;
     let f = match parse(data) { Ok(f) => f, Err(e) => return json!({"ok": false, "error": e}) };
@@ -397,9 +408,10 @@ pub fn disasm(data: &[u8], target: &str, count: usize) -> Value {
     };
     let mut a = addr;
     if f.machine == elf::EM_ARM && a & 1 == 1 { thumb = true; a &= !1; }
-    let Some((off, avail)) = vaddr_to_offset(&f, a) else { return json!({"ok": false, "error": format!("address 0x{a:x} not mapped by a PT_LOAD segment")}) };
+    let Some((off, avail)) = vaddr_to_offset(&f, a) else { return json!({"ok": false, "error": format!("address 0x{a:x} not mapped by a valid PT_LOAD segment or section")}) };
     if off >= data.len() { return json!({"ok": false, "error": "address maps outside the file"}); }
-    let end = data.len().min(off.saturating_add(avail)).min(off + count * 16);
+    let avail = section_remaining(&f, a).map_or(avail, |r| r.min(avail));
+    let end = data.len().min(off.saturating_add(avail)).min(off.saturating_add(count * 16));
     let code = &data[off..end];
     let cs = match f.machine {
         elf::EM_AARCH64 => Capstone::new().arm64().mode(arch::arm64::ArchMode::Arm).build(),

@@ -21,6 +21,20 @@ This pass is host only; cross-compile, emulator and APK work are the next pass (
 - Fuzz: `scripts/fuzz-zelf-host.sh` (cargo-fuzz, ASan on Rust and the Capstone C code, seeds = fixtures) ≥ 300 s,
   0 crashes / sanitizer reports.
 
+## Gated run 1 (2026-11-15) — FAIL, and amendment 1
+`reports/zport/elf-host-x86_64-run1.json`: robustness 111/111, structure 25/25, rules 33/34 + 34/34 (the one miss is
+the documented `random-mutation-0` divergence), mnemonics 301/301, BPF boundaries 136/143 → **FAIL** on G4 BPF:
+- `callx_unaligned.so` (0/4): harness bug: llvm-objdump numbers BPF slots as floor(addr/8), and this .text starts at
+  0x121; the harness multiplied the slot by 8. Also an engine bug: zelf decoded a 4th instruction past the end of
+  the 24-byte .text (it stopped at the segment end). Fixed: slot comparison in the harness; zelf stops at the end
+  of the containing PROGBITS section.
+- `program_headers_overflow.so` (0/3): sbpf test ELF whose executable PT_LOAD wraps the 64-bit address space (sbpf
+  rejects it); llvm-objdump prints nothing, and zelf decoded wrapped addresses using unchecked `u64` adds (an
+  overflow panic with debug assertions). Fixed: checked mapping arithmetic, so zelf returns a structured error.
+- Amendment 1 to the gate (criteria change after a failed run, made explicit here): `DISASM_EXPECTED_ERRORS` in
+  check_elf.py requires that structured error for `program_headers_overflow.so` instead of an instruction comparison.
+  No other criterion changed.
+
 ## Intended divergences from elfscan v3.2
 - F-8 (phdr table past EOF) is checked on the raw e_phnum before the `object` crate resolves PN_XNUM (0xffff) via
   section 0; bionic does not support PN_XNUM, so `huge-phnum` is rejected like elfscan does. zelf also applies F-8 to
