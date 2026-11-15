@@ -104,4 +104,13 @@ for i in $(seq 1 60); do sleep 2; $ADB shell "test -f /sdcard/Android/data/$W/fi
 $ADB shell cat /sdcard/Android/data/$W/files/audit-autorun.json > "$OUT/audit-app-$L.json" || echo "audit autorun produced no report"
 $ADB exec-out screencap -p > "$OUT/screens/workbench-audit-$L.png"
 
+# ---- Workbench self-test (adds the in-app evmole suite) ----
+$ADB shell am force-stop $W
+$ADB shell rm -f /sdcard/Android/data/$W/files/selftest.json || true
+$ADB shell am start -n $W/.MainActivity --es module selftest --ez selftest true >/dev/null
+for i in $(seq 1 60); do sleep 2; $ADB shell "test -f /sdcard/Android/data/$W/files/selftest.json" && break; done
+sleep 1
+$ADB shell cat /sdcard/Android/data/$W/files/selftest.json > "$OUT/selftest-workbench-$L.json" || echo "workbench selftest produced no report"
+python3 -I harnesses/zport/check_selftest.py "$OUT/selftest-workbench-$L.json" | tee -a "$OUT/gates-$L.txt" || true
+
 log "done: $OUT/*-$L.*"

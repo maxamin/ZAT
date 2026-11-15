@@ -6,6 +6,14 @@ edition = "2024"
 license = "MIT"
 publish = false
 
+[lib]
+name = "zport_evmole"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zport-evmole"
+path = "src/main.rs"
+
 [dependencies]
 evmole = { path = "../../../third_party/evmole-0.9.4", default-features = false }
 

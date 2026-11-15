@@ -15,6 +15,6 @@
     "CROSS_COMPILED": ["file engines/rust/zaudit/target/aarch64-linux-android/release/zaudit | grep -q aarch64"],
     "HOST_TESTED": ["python3 -I -c \"import json,sys;d=json.load(open('reports/zport/audit-host-x86_64.json'));sys.exit(0 if d['agree']==d['lockfiles'] else 1)\""],
     "ANDROID_TESTED": ["python3 -I -c \"import json,sys;d=json.load(open('reports/zport/audit-emu-x86_64.json'));sys.exit(0 if d['agree']==d['lockfiles'] else 1)\""],
-    "APK_INTEGRATED": ["unzip -l android/workbench/build/outputs/apk/release/workbench-release.apk | grep -q libzaudit_jni.so"]
+    "APK_INTEGRATED": ["unzip -l android/workbench/build/outputs/apk/release/workbench-release.apk | grep -q libzrust_jni.so"]
   }
 }

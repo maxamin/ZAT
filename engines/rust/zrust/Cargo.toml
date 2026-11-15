@@ -1,0 +1,22 @@
+# One Rust staticlib for the Workbench JNI layer (one copy of std in the APK):
+# zaudit (rustsec / cargo-audit engine) + zport-evmole (evmole 0.9.4).
+[package]
+name = "zrust"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+zaudit = { path = "../zaudit" }
+zport-evmole = { path = "../../evm/evmole-cli" }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "unwind"
+opt-level = "s"

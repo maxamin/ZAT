@@ -8,7 +8,7 @@
  "precision": 1.0,
  "recall": 1.0,
  "arguments_exact": "114/120",
- "total_ms": 7.48,
+ "total_ms": 7.03,
  "per_contract": [
   {
    "id": "0.8.19/Token/runtime",

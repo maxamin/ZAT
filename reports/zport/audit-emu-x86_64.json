@@ -5,8 +5,8 @@
  "advisory_db_commit": "4ef2df8e806a65e2f1ecc14f56f51249062b23d6",
  "lockfiles": 13,
  "agree": 13,
- "wall_seconds": 2.12,
- "stderr_tail": "nchor-v0.31.1.lock: 39 ms\n/data/local/tmp/zport/locks/evmole-0.9.4.lock: 20 ms\n/data/local/tmp/zport/locks/foundry-v0.2.0-nightly-2023.lock: 151 ms\n/data/local/tmp/zport/locks/foundry-v1.9.0.lock: 212 ms\n/data/local/tmp/zport/locks/near-cli-rs-v0.11.0.lock: 46 ms\n/data/local/tmp/zport/locks/reth-v1.0.0.lock: 109 ms\n/data/local/tmp/zport/locks/solana-v1.14.29.lock: 70 ms\n/data/local/tmp/zport/locks/synthetic-clean.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-malformed.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-v1.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-vulnerable.lock: 11 ms\n",
+ "wall_seconds": 2.13,
+ "stderr_tail": "s/anchor-v0.31.1.lock: 65 ms\n/data/local/tmp/zport/locks/evmole-0.9.4.lock: 34 ms\n/data/local/tmp/zport/locks/foundry-v0.2.0-nightly-2023.lock: 78 ms\n/data/local/tmp/zport/locks/foundry-v1.9.0.lock: 168 ms\n/data/local/tmp/zport/locks/near-cli-rs-v0.11.0.lock: 36 ms\n/data/local/tmp/zport/locks/reth-v1.0.0.lock: 73 ms\n/data/local/tmp/zport/locks/solana-v1.14.29.lock: 48 ms\n/data/local/tmp/zport/locks/synthetic-clean.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-malformed.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-v1.lock: 0 ms\n/data/local/tmp/zport/locks/synthetic-vulnerable.lock: 4 ms\n",
  "rows": [
   {
    "lockfile": "agave-v2.2.0.lock",

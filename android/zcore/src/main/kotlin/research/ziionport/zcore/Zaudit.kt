@@ -6,7 +6,7 @@ import java.util.zip.ZipInputStream
 
 /** JNI binding to zaudit (rustsec 0.34.0 = cargo-audit 0.23.0 engine, offline). */
 object Zaudit {
-    init { System.loadLibrary("zaudit_jni") }
+    init { System.loadLibrary("zrust_jni") }
     @JvmStatic external fun scan(dbDir: String, lock: ByteArray): String
 
     /**

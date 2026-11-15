@@ -1,9 +1,9 @@
 {
   "schema": "zport-report\/v1",
-  "generated_at": "2026-11-14T21:37:06.454Z",
+  "generated_at": "2026-11-15T00:37:44.979Z",
   "tool": {
     "app": "ZPort Workbench",
-    "app_version": "0.1.0",
+    "app_version": "0.2.0",
     "module": "rustaudit",
     "engine": "libzevm",
     "engine_version": "0.1.0"
@@ -13,7 +13,7 @@
     "abi": "x86_64",
     "android_api": 36,
     "device": "Google sdk_gphone64_x86_64",
-    "duration_ms": 2736
+    "duration_ms": 2501
   },
   "input": {
     "operation": "rustsec.audit_lockfile",

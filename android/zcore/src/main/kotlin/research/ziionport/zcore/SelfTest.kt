@@ -24,6 +24,7 @@ object SelfTest {
 
     fun run(ctx: Context, isCancelled: () -> Boolean = { false }): List<Suite> {
         val out = mutableListOf<Suite>()
+        argStats[0] = 0; argStats[1] = 0
         fun suite(name: String, file: String, check: (JSONObject) -> String?) {
             val t0 = System.nanoTime(); var pass = 0; val fails = mutableListOf<String>()
             val rows = lines(ctx, file)
@@ -57,14 +58,28 @@ object SelfTest {
             val want = (0 until r.getJSONArray("selectors").length()).map { r.getJSONArray("selectors").getString(it) }.toSet()
             if (got == want) null else "${r.getString("id")} missed=${want - got} extra=${got - want}"
         }
+        if (Zevmole.available) suite("evmole", "selectors.jsonl") { r ->
+            val o = JSONObject(Zevmole.info(Hex.decode(r.getString("hex"))!!))
+            val fs = o.getJSONArray("functions")
+            val got = (0 until fs.length()).associate { fs.getJSONObject(it).getString("selector") to fs.getJSONObject(it).optString("arguments") }
+            val want = (0 until r.getJSONArray("selectors").length()).map { r.getJSONArray("selectors").getString(it) }.toSet()
+            val sigs = r.optJSONObject("signatures") ?: JSONObject()
+            val argOk = want.count { got[it] != null && got[it] == sigs.optString(it, "?") }
+            // pass = exact selector set; argument inference is reported, not required (heuristic by design)
+            if (got.keys == want) { argStats[0] += argOk; argStats[1] += want.size; null } else "${r.getString("id")} missed=${want - got.keys} extra=${got.keys - want}"
+        }
         return out
     }
+
+    /** evmole argument inference: [exact, total] over the last run (informational). */
+    val argStats = intArrayOf(0, 0)
 
     fun toJson(suites: List<Suite>): JSONObject = JSONObject().apply {
         put("schema", "zport-selftest/v1"); put("engine_version", Zevm.version())
         put("abi", android.os.Build.SUPPORTED_ABIS.firstOrNull()); put("android_api", android.os.Build.VERSION.SDK_INT)
         put("device", "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
         put("all_pass", suites.all { it.pass == it.cases } && suites.isNotEmpty())
+        if (argStats[1] > 0) put("evmole_arguments_exact", "${argStats[0]}/${argStats[1]}")
         put("suites", JSONArray().apply {
             suites.forEach { put(JSONObject().put("name", it.name).put("cases", it.cases).put("pass", it.pass).put("ms", it.ms).put("first_failures", JSONArray(it.firstFailures))) }
         })

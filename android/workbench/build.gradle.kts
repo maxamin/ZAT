@@ -9,8 +9,8 @@ android {
         applicationId = "research.ziionport.workbench"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
     buildTypes {
@@ -41,11 +41,11 @@ val copySolc by tasks.registering(Copy::class) {
 android.sourceSets["main"].assets.srcDir(solcAssets)
 tasks.named("preBuild") { dependsOn(copySolc) }
 
-// Rust audit module (ZPORT-009): zaudit JNI libs (Rust staticlib + C shim, built by its Makefile with -j1)
+// Rust modules (ZPORT-009 audit, ZPORT-006 evmole): one JNI lib libzrust_jni.so (Rust staticlib + C shim, -j1)
 // and the pinned RustSec advisory-db snapshot (crates/ only, no .git) zipped into assets/rustsec/.
-val zauditDir = rootDir.resolve("../engines/rust/zaudit")
-val buildZaudit by tasks.registering(Exec::class) {
-    workingDir = zauditDir
+val zrustDir = rootDir.resolve("../engines/rust/zrust")
+val buildZrust by tasks.registering(Exec::class) {
+    workingDir = zrustDir
     commandLine("make", "jni", "NDK=${android.sdkDirectory}/ndk/27.3.13750724")
 }
 val advisoryDb = rootDir.resolve("../third_party/advisory-db")
@@ -66,5 +66,5 @@ val writeSnapshot by tasks.registering {
     }
 }
 android.sourceSets["main"].assets.srcDir(rustsecAssets)
-android.sourceSets["main"].jniLibs.srcDir(zauditDir.resolve("build/jni"))
-tasks.named("preBuild") { dependsOn(buildZaudit, zipAdvisoryDb, writeSnapshot) }
+android.sourceSets["main"].jniLibs.srcDir(zrustDir.resolve("build/jni"))
+tasks.named("preBuild") { dependsOn(buildZrust, zipAdvisoryDb, writeSnapshot) }

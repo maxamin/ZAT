@@ -63,6 +63,13 @@ use): sample → the same 6 advisories as the reference, 2.7 s including first D
 Excluded by design: yanked-crate warnings (need the crates.io index). Sizes: zaudit arm64 CLI 1.19 MB, JNI 1.48 MB;
 Workbench APK 6.9 → 11.0 MB (budget 12 MB).
 
+## Workbench 0.2.0 — evmole in-app (ZPORT-006 follow-up) — PASS on emulator (16:33)
+evmole 0.9.4 and the rustsec engine now share one JNI library (libzrust_jni.so, arm64 1.58 MB). Workbench in-app
+self-test 852/852 incl. new evmole suite 12/12 (selector sets exact; argument types exact 114/120, same as the CLI
+on host and emulator). Full regression on the same boot: native gates PASS, zaudit 13/13, fuzzing 635,839 execs /
+0 crashes, EVM Toolkit self-test 840/840, Solidity PASS, Rust audit sample = reference (2.5 s). Workbench APK 11.2 MB.
+Release: `releases/workbench-0.2.0/` (APK not committed; hash in SHA256SUMS).
+
 ## ZPORT-007 / 008
 Host vs emulator outputs identical on every suite above. Performance budget partially measured (cold start, APK
 size); Workbench memory/compile timing and phone battery/thermal not yet measured.

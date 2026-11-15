@@ -1,3 +1,3 @@
-  Native Heap     9666     9648        8       42    10596    23156    17486     1634
-         Native Heap:     9648                          10596
-           TOTAL PSS:    29566            TOTAL RSS:   123848       TOTAL SWAP PSS:      374
+  Native Heap     9653     9636        8       42    10556    23156    17472     1624
+         Native Heap:     9636                          10556
+           TOTAL PSS:    29817            TOTAL RSS:   123052       TOTAL SWAP PSS:      364

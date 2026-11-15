@@ -169,7 +169,8 @@ class SignatureModule : ToolModule {
     }
 }
 
-class BytecodeModule : ToolModule {
+/** @param inferAbi offer evmole argument/mutability inference (needs libzrust_jni.so in the APK). */
+class BytecodeModule(private val inferAbi: Boolean = false) : ToolModule {
     override val id = "bytecode"; override val title = "Bytecode"
     override fun createView(host: ModuleHost): View {
         val c = host.ctx; val col = Ui.column(c)
@@ -205,6 +206,26 @@ class BytecodeModule : ToolModule {
                 if (shown < ins.length()) sb.append("… ${ins.length() - shown} more (export JSON for the full listing)\n")
                 r.lastFindings = emptyList()
                 r.lastReport = Report.build(host.appName, host.appVersion, id, "evm.disassemble", bytes, src.kind, src.synthetic, JSONObject(), json, ms, emptyList())
+                r.show(sb.toString(), json, o.optBoolean("ok"), ms)
+            }
+        })
+        if (inferAbi && research.ziionport.zcore.Zevmole.available) b.addView(Ui.button(c, "Infer ABI (evmole)") {
+            val bytes = Hex.decode(code.text.toString()) ?: return@button host.toast("Bytecode is not valid hex")
+            r.run("Inferring ABI", { research.ziionport.zcore.Zevmole.info(bytes) }) { json, ms ->
+                val o = JSONObject(json)
+                val sb = StringBuilder()
+                if (o.optBoolean("ok")) {
+                    val fs = o.getJSONArray("functions")
+                    sb.append("${fs.length()} functions (evmole 0.9.4 heuristics; types are inferred, not read from source)\n\n")
+                    for (i in 0 until fs.length()) {
+                        val f = fs.getJSONObject(i); val sel = f.getString("selector")
+                        sb.append("$sel  ${f.optString("mutability", "?").padEnd(10)} ${if (f.isNull("arguments")) "(?)" else f.getString("arguments")}")
+                        KnownSignatures.name(sel)?.let { sb.append("   ≈ $it") }
+                        sb.append("\n")
+                    }
+                } else sb.append("✗ ${o.optString("error")}")
+                r.lastFindings = emptyList()
+                r.lastReport = Report.build(host.appName, host.appVersion, id, "evm.infer_abi", bytes, src.kind, src.synthetic, JSONObject().put("engine", "evmole 0.9.4"), json, ms, emptyList())
                 r.show(sb.toString(), json, o.optBoolean("ok"), ms)
             }
         })

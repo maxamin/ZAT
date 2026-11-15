@@ -14,7 +14,7 @@ import research.ziionport.zcore.ui.ToolModule
 class MainActivity : HostActivity() {
     override val appName = "ZPort Workbench"
     override fun modules(): List<ToolModule> = listOf(
-        SolidityModule(), AuditModule(), CalldataModule(), BytecodeModule(), SignatureModule(), SelfTestModule(),
+        SolidityModule(), AuditModule(), CalldataModule(), BytecodeModule(inferAbi = true), SignatureModule(), SelfTestModule(),
         AboutModule("\nWorkbench extras: offline Solidity compilation (soljson 0.8.28,\nsolc's official WASM build, GPL-3.0) and the zport AST rule subset;\nRust audit = rustsec 0.34.0 (cargo-audit 0.23.0 engine) + RustSec advisory-db\nsnapshot (CC0-1.0), offline."),
     )
 }

@@ -1,2 +1,3 @@
 GATES PASS
 SELFTEST PASS [('keccak', 303, 303), ('abi-valid', 216, 216), ('abi-malformed', 309, 309), ('selectors', 12, 12)]
+SELFTEST PASS [('keccak', 303, 303), ('abi-valid', 216, 216), ('abi-malformed', 309, 309), ('selectors', 12, 12), ('evmole', 12, 12)]
